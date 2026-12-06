@@ -18,8 +18,9 @@
 - 원격: `https://github.com/shaunsukgyukoh/skill_stack_practice.git`
 - 초기 조사 당시 저장소는 비공개·빈 저장소이며 기본 브랜치가 없었음; 이후 사용자가 public으로 변경함
 - Pages URL: `https://shaunsukgyukoh.github.io/skill_stack_practice/`; public, HTTPS enforced, workflow 방식
-- 2026-12-07 배포 성공: GitHub Actions run `47674247042`, commit `b846d325a50a21c21093c80c712c44f9851fc8f3`; 공개 홈 URL HTTP 200 확인
-- 현재 `main`: messaging/Pages 활성화 commit `b846d32`; 이전 PR #1 squash merge commit `ba97b7e573075d3eba91ac8d12c7e0e4adf5523b`
+- 2026-12-07 배포 성공: GitHub Actions run `47674247042`, all-level copy/Pages 활성화 commit `b846d325a50a21c21093c80c712c44f9851fc8f3`; 공개 홈 URL HTTP 200 확인
+- 배포 상태 문서화 commit `735ec0c`도 Pages 재배포와 quality checks를 통과함
+- 현재 `main`에는 위 변경과 배포 상태 기록이 push됨; 이전 PR #1 squash merge commit은 `ba97b7e573075d3eba91ac8d12c7e0e4adf5523b`
 - PR 및 `main` push의 GitHub Actions `Quality checks`가 성공함
 - GitHub CLI는 `shaunsukgyukoh`로 인증됨; 토큰을 어떤 파일에도 저장하지 말 것
 - 본 프로젝트는 첫 commit부터 시작하므로 없는 base branch/PR을 있다고 가정하지 말 것
