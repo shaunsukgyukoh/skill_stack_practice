@@ -4,14 +4,14 @@
 
 앱스토어 등록은 필요하지 않습니다. 앱을 HTTPS 정적 호스트에 배포하고 Safari에서 열면 됩니다. GitHub Actions가 `dist/`를 빌드하도록 `.github/workflows/pages.yml`을 준비했습니다.
 
-현재 GitHub 저장소는 **공개**입니다. GitHub Free는 공개 저장소에서 Pages를 제공하므로 추가 호스팅 요금제 없이 배포할 수 있습니다. 사이트도 공개 URL로 제공됩니다. `.github/workflows/pages.yml`은 `main` push 후 빌드·배포하고 수동 실행도 지원합니다.
+GitHub 저장소는 **공개**이며 GitHub Free Pages로 배포했습니다. [Stack Path 열기](https://shaunsukgyukoh.github.io/skill_stack_practice/). `.github/workflows/pages.yml`은 `main` push 후 빌드·배포하고 수동 실행도 지원합니다. 배포는 2026-12-07에 확인했으며 GitHub Actions run [47674247042](https://github.com/shaunsukgyukoh/skill_stack_practice/actions/runs/47674247042)이 성공했고 공개 URL이 HTTP 200을 반환했습니다.
 
 GitHub Enterprise Cloud에서는 Pages 프로젝트 사이트의 접근 범위를 private로 설정할 수 있습니다. 개인용 GitHub Pages의 일반 공개 사이트와 구분하세요.
 
 선택지는 다음과 같습니다.
 
-1. 저장소에서 **Settings → Pages → Build and deployment → GitHub Actions**를 publishing source로 선택합니다.
-2. `.github/workflows/pages.yml` 실행을 확인합니다. workflow 완료 뒤 GitHub 설정의 **Visit site**에서 실제 URL을 확인합니다.
+1. `.github/workflows/pages.yml`이 `main` push마다 테스트·빌드·배포합니다. 필요하면 저장소의 **Actions → Deploy Stack Path to GitHub Pages → Run workflow**로 수동 실행할 수 있습니다.
+2. 현재 사이트 주소는 [https://shaunsukgyukoh.github.io/skill_stack_practice/](https://shaunsukgyukoh.github.io/skill_stack_practice/)입니다. GitHub의 **Settings → Pages → Visit site**에서도 확인할 수 있습니다.
 3. 대체 정적 호스트로는 Vercel이 있습니다. **Framework: Other, Build command: `npm run build`, Output directory: `dist`**를 사용하고 GitHub 계정에서 이 공개 저장소를 import할 수 있습니다.
 
 GitHub Pages 사이트는 공개 URL입니다. 로그인이나 사용자별 서버 저장은 이 버전에 포함되지 않습니다.

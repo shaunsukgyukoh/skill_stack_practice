@@ -46,9 +46,9 @@ npm run build
 
 ## iPhone에서 사용하기
 
-먼저 HTTPS 호스팅 주소가 필요합니다. 배포된 주소를 Safari에서 열고 **공유 → 홈 화면에 추가**를 선택하세요. iOS 버전에 따라 “웹 앱으로 열기”를 켜면 앱처럼 별도 창으로 실행됩니다. 최근 방문한 화면은 서비스 워커 캐시에서 다시 열릴 수 있습니다. 진행 결과는 Safari의 이 기기 저장소에 남으므로 다른 기기에서는 백업 파일을 복원하세요.
+배포된 [Stack Path 사이트](https://shaunsukgyukoh.github.io/skill_stack_practice/)를 Safari에서 열고 **공유 → 홈 화면에 추가**를 선택하세요. iOS 버전에 따라 “웹 앱으로 열기”를 켜면 앱처럼 별도 창으로 실행됩니다. 최근 방문한 화면은 서비스 워커 캐시에서 다시 열릴 수 있습니다. 진행 결과는 Safari의 이 기기 저장소에 남으므로 다른 기기에서는 백업 파일을 복원하세요.
 
 ## 배포
 
-저장소는 공개이며, `main`에 push하면 GitHub Actions가 GitHub Pages에 배포합니다. Pages 사이트도 공개되며, 배포 후 주소는 저장소 **Settings → Pages → Visit site**에서 확인할 수 있습니다. iPhone 설치 방법과 호스팅 정보는 [hosting-and-iphone.md](docs/hosting-and-iphone.md)를 참고하세요.
+저장소와 [배포 사이트](https://shaunsukgyukoh.github.io/skill_stack_practice/)는 공개입니다. `main`에 push하면 GitHub Actions가 GitHub Pages에 배포합니다. iPhone 설치 방법과 호스팅 정보는 [hosting-and-iphone.md](docs/hosting-and-iphone.md)를 참고하세요.
 

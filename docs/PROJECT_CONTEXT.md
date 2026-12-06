@@ -17,12 +17,13 @@
 ## 저장소 상태 (최종 갱신 시 수정)
 - 원격: `https://github.com/shaunsukgyukoh/skill_stack_practice.git`
 - 초기 조사 당시 저장소는 비공개·빈 저장소이며 기본 브랜치가 없었음; 이후 사용자가 public으로 변경함
-- 현재 Pages API 설정은 아직 없으며 배포 성공 뒤 실제 URL과 workflow run을 기록할 것
-- 현재 `main`에 Harness 문서 root commit `fcb2c67`; PR #1의 squash merge commit `ba97b7e573075d3eba91ac8d12c7e0e4adf5523b`
+- Pages URL: `https://shaunsukgyukoh.github.io/skill_stack_practice/`; public, HTTPS enforced, workflow 방식
+- 2026-12-07 배포 성공: GitHub Actions run `47674247042`, commit `b846d325a50a21c21093c80c712c44f9851fc8f3`; 공개 홈 URL HTTP 200 확인
+- 현재 `main`: messaging/Pages 활성화 commit `b846d32`; 이전 PR #1 squash merge commit `ba97b7e573075d3eba91ac8d12c7e0e4adf5523b`
 - PR 및 `main` push의 GitHub Actions `Quality checks`가 성공함
 - GitHub CLI는 `shaunsukgyukoh`로 인증됨; 토큰을 어떤 파일에도 저장하지 말 것
 - 본 프로젝트는 첫 commit부터 시작하므로 없는 base branch/PR을 있다고 가정하지 말 것
-- 페이지 공개 범위/권한을 검증하기 전 public URL을 약속하지 말 것
+- 현재 공개 URL이 확인됨; iPhone 실기기 설치·오프라인 검증을 한 것처럼 주장하지 말 것
 
 ## 변경 경계
 - 콘텐츠/답안 수정 시 공식 참조와 `npm test` 콘텐츠 검사 업데이트
@@ -34,6 +35,6 @@
 1. 프로토타입·Harness 문서·80개 과정·종합 프로젝트 구현: 완료
 2. 자동 테스트 15/15·빌드·로컬 브라우저 확인: 완료; 결과 `docs/quality-report.md`
 3. Git 초기 브랜치·push·PR #1 merge: 완료
-4. Pages 초기 설정·배포·실제 URL 검증: 진행 중
+4. Pages 초기 설정·배포·실제 URL HTTP 검증: 완료; iPhone 실기기 확인은 미완료
 
 계속하기 전에 이 파일, `AGENTS.md`, `docs/requirements.md`, `docs/quality-report.md`를 다시 읽고 위 상태를 실제 명령 결과로 갱신한다.
