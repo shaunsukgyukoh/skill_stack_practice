@@ -15,11 +15,13 @@ GitHub Pages (정적 HTML/CSS/ES modules/JSON-like JS data)
 
 ## 화면 흐름
 
-대시보드 → 기술 카탈로그/트랙 → 기술 상세 → 단계 학습 → 단계 점검. 기술 진단은 해당 기술의 5문항을, 전체 모의고사는 전체 기술에서 20문항을 사용한다. 결과 화면은 맞힌 문항·해설·연속 충족 수준·다음 권장 단계를 보여준다.
+대시보드 → 기술 카탈로그/트랙 → 기술 상세 → 레벨 학습(개요 1 + 심화 단원 2) → 레벨 점검(3문항). 기술 진단은 해당 기술의 15문항을 레벨별 세 문항씩 사용하고, 2/3 이상 정답인 연속 레벨로 추정한다. 전체 모의고사는 40문항이며 16개 기술마다 2~3문항을 포함한다. 결과는 레벨별 점수·문항 해설·근거를 보여준다.
 
 ## 데이터 흐름
 
 문항과 답안은 정적 파일로 로드되고 채점은 브라우저에서 실행된다. 기록 저장 경계는 `progress.js`이며 데이터에 `schemaVersion`을 둔다. 복원 시 스키마·기술 식별자·점수 범위를 검증한다. 결과 내보내기는 사용자 입력을 받지 않고 저장된 기록을 바탕으로 만든다. 브라우저 저장소는 암호화되지 않는다.
+
+신규 문항 ID는 skillId:level:slot이다. slot 0은 레벨 개요, slot 1~2는 심화 단원이다. 기존 skillId:level 문항 ID와 5문항 진단은 같은 schema v1 안에서 이전 옵션 순서와 진단 규칙으로 계속 조회한다.
 
 ## 주소·오프라인
 
@@ -29,6 +31,8 @@ GitHub Pages (정적 HTML/CSS/ES modules/JSON-like JS data)
 
 - `src/main.js`: 네비게이션, 화면 렌더링과 이벤트 연결
 - `src/data/curriculum.js`: 과정 콘텐츠와 문항
+- `src/data/training-modules.js`: 기술별 160개 심화 단원과 단계별 팀 협업 연습
+- `src/data/team-project-practice.js`: 팀 프로젝트 흐름, 소통 템플릿, 결과물 rubric
 - `src/data/capstone.js`: 전체 기술을 연결하는 프로젝트 단계와 실습 노트
 - `src/lib/assessment.js`: 기술 진단, 종합 출제, 연속 단계 판정
 - `src/lib/progress.js`: 저장, 응시 기록, 가져오기·내보내기

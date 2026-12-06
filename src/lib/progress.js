@@ -1,3 +1,5 @@
+import { estimateLevel, getLevelScores } from "./assessment.js";
+
 export const STORAGE_KEY = "stack-path-progress";
 export const SCHEMA_VERSION = 1;
 
@@ -39,7 +41,7 @@ export function validateProgress(value, validSkillIds) {
   const cleanAttempts = attempts.map((attempt) => {
     if (!attempt || typeof attempt !== "object" || typeof attempt.id !== "string" || !/^[a-zA-Z0-9-]{1,100}$/.test(attempt.id) ||
         !["lesson", "diagnostic", "mock"].includes(attempt.kind) || !isTimestamp(attempt.createdAt) ||
-        !Array.isArray(attempt.questions) || attempt.questions.length > 80) {
+        !Array.isArray(attempt.questions) || attempt.questions.length > 240) {
       throw new Error("응시 기록 형식이 올바르지 않습니다.");
     }
     if ((attempt.kind === "mock" && attempt.skillId !== null) ||
@@ -52,12 +54,29 @@ export function validateProgress(value, validSkillIds) {
           typeof question.correct !== "boolean") {
         throw new Error("문항 답변 데이터가 올바르지 않습니다.");
       }
-      return { questionId: `${question.skillId}:${question.level}`, skillId: question.skillId, level: question.level, selected: question.selected, correct: question.correct };
+      const legacyId = `${question.skillId}:${question.level}`;
+      const questionId = question.questionId ?? legacyId;
+      if (typeof questionId !== "string" || !new RegExp(`^${question.skillId}:${question.level}(?::[0-2])?$`).test(questionId)) {
+        throw new Error("문항 식별자가 올바르지 않습니다.");
+      }
+      return { questionId, skillId: question.skillId, level: question.level, selected: question.selected, correct: question.correct };
     });
-    if ((attempt.kind === "lesson" && (questions.length !== 1 || questions[0].skillId !== attempt.skillId)) ||
-        (attempt.kind === "diagnostic" && (questions.length !== 5 || questions.some((question) => question.skillId !== attempt.skillId) || new Set(questions.map((question) => question.level)).size !== 5)) ||
+    const countsByLevel = Array.from({ length: 5 }, (_, index) => questions.filter((question) => question.level === index + 1).length);
+    const validLegacyDiagnostic = questions.length === 5 && countsByLevel.every((count) => count === 1) && questions.every((question) => question.questionId === `${question.skillId}:${question.level}`);
+    const validCurrentDiagnostic = questions.length === 15 && countsByLevel.every((count) => count === 3) && countsByLevel.every((_, index) => {
+      const slots = questions.filter((question) => question.level === index + 1).map((question) => question.questionId.split(":")[2]).sort();
+      return slots.join(",") === "0,1,2";
+    });
+    const validDiagnosticSize = validLegacyDiagnostic || validCurrentDiagnostic;
+    const lessonSlots = questions.map((question) => question.questionId.split(":")[2]).sort();
+    const validLessonIds = questions.length === 1 ? lessonSlots[0] === undefined : lessonSlots.join(",") === "0,1,2";
+    if ((attempt.kind === "lesson" && (![1, 3].includes(questions.length) || !validLessonIds || questions.some((question) => question.skillId !== attempt.skillId) || new Set(questions.map((question) => question.level)).size !== 1)) ||
+        (attempt.kind === "diagnostic" && (!validDiagnosticSize || questions.some((question) => question.skillId !== attempt.skillId))) ||
         (attempt.kind === "mock" && questions.length === 0)) {
       throw new Error("문항과 시험 유형이 일치하지 않습니다.");
+    }
+    if (new Set(questions.map((question) => question.questionId)).size !== questions.length) {
+      throw new Error("중복된 문항이 있습니다.");
     }
     return { id: attempt.id, kind: attempt.kind, skillId: attempt.skillId, createdAt: attempt.createdAt, questions };
   });
@@ -119,18 +138,13 @@ export function buildLearningReport(progress, skills) {
     attemptCount: progress.attempts.length,
     skills: skills.map((skill) => {
       const attempt = latest.get(skill.id);
-      let estimate = 0;
-      if (attempt) {
-        for (let level = 1; level <= 5; level += 1) {
-          if (attempt.questions.find((question) => question.level === level)?.correct !== true) break;
-          estimate = level;
-        }
-      }
+      const estimate = attempt ? estimateLevel(attempt.questions) : null;
       return {
         skillId: skill.id,
         name: skill.name,
         completedLessons: skill.levels.filter((_, index) => progress.completedLessons[`${skill.id}:${index + 1}`]).length,
-        estimatedLevel: attempt ? estimate : null,
+        estimatedLevel: estimate,
+        stageScores: attempt ? getLevelScores(attempt.questions) : [],
         diagnosticCorrect: attempt ? attempt.questions.filter((question) => question.correct).length : null,
         diagnosticTotal: attempt ? attempt.questions.length : 0,
         diagnosedAt: attempt?.createdAt || null,
@@ -141,11 +155,12 @@ export function buildLearningReport(progress, skills) {
 }
 
 export function formatLearningReport(report, locale = "ko-KR") {
-  const lines = ["STACK PATH — 학습 진단 요약", `내보낸 날짜: ${new Date(report.exportedAt).toLocaleDateString(locale)}`, "", "기술별 결과 (각 진단은 5문항; 작은 표본에 대한 학습 추정치)"];
+  const lines = ["STACK PATH — 학습 진단 요약", `내보낸 날짜: ${new Date(report.exportedAt).toLocaleDateString(locale)}`, "", "기술별 결과 (신규 진단은 단계마다 3문항, 총 15문항; 이전 5문항 기록은 호환 표시)"];
   for (const skill of report.skills) {
     const result = skill.estimatedLevel === null ? "미진단" : `${skill.estimatedLevel}단계 추정`;
     const score = skill.diagnosedAt ? ` · 진단 ${skill.diagnosticCorrect}/${skill.diagnosticTotal} · ${new Date(skill.diagnosedAt).toLocaleDateString(locale)}` : "";
-    lines.push(`- ${skill.name}: ${result} · ${skill.completedLessons}/5 단계 완료${score}`);
+    const stageScores = skill.stageScores?.filter((stage) => stage.total).map((stage) => `L${stage.level} ${stage.correct}/${stage.total}`).join(", ");
+    lines.push(`- ${skill.name}: ${result} · ${skill.completedLessons}/5 단계 완료${score}${stageScores ? ` · 단계별 ${stageScores}` : ""}`);
   }
   lines.push("", report.note);
   return lines.join("\n");

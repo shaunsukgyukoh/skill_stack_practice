@@ -6,6 +6,8 @@ const L = (title, lesson, task, evidence, question, options, answer, explanation
   quiz: { question, options, answer, explanation },
 });
 
+import { trainingModules } from "./training-modules.js";
+
 export const tracks = [
   { id: "foundations", name: "개발 기반", subtitle: "코드를 안전하게 바꾸고 실행하기", color: "mint" },
   { id: "mlops", name: "ML 운영과 관측", subtitle: "실험과 데이터 변화를 관리하기", color: "blue" },
@@ -13,7 +15,7 @@ export const tracks = [
   { id: "ai-systems", name: "검색·생성 AI", subtitle: "지식과 모델을 제품에 연결하기", color: "violet" },
 ];
 
-export const curriculum = [
+const baseCurriculum = [
   {
     id: "git", name: "Git", track: "foundations", mark: "G", summary: "변경을 기록하고 안전하게 협업하는 버전 관리", prerequisites: "파일·폴더가 무엇인지 알면 시작할 수 있어요.",
     references: [{ label: "Pro Git 한국어판", url: "https://git-scm.com/book/ko/v2" }, { label: "Git 공식 문서", url: "https://git-scm.com/docs" }],
@@ -191,6 +193,14 @@ export const curriculum = [
     ],
   },
 ];
+
+export const curriculum = baseCurriculum.map((skill) => ({
+  ...skill,
+  levels: skill.levels.map((level, index) => ({
+    ...level,
+    modules: trainingModules[skill.id][index],
+  })),
+}));
 
 export function getSkill(skillId) {
   return curriculum.find((skill) => skill.id === skillId);
