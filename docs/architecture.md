@@ -11,7 +11,7 @@ GitHub Pages (정적 HTML/CSS/ES modules/JSON-like JS data)
   └─ Service Worker: 동일 origin 앱 자산 캐시
 ```
 
-서버 API, 로그인, 원격 데이터베이스, 생성형 AI 응답은 없다. 따라서 사용자 결과는 기기 간 자동 동기화되지 않는다. 백업 JSON을 다른 기기에 복원할 수 있다. GitHub Pages workflow는 소스 저장소의 비공개 여부와 별개로 사이트가 공개될 수 있어 자동 배포 대신 수동 실행이다.
+서버 API, 로그인, 원격 데이터베이스, 생성형 AI 응답은 없다. 따라서 사용자 결과는 기기 간 자동 동기화되지 않는다. 백업 JSON을 다른 기기에 복원할 수 있다. 현재 저장소와 Pages 사이트는 모두 공개이며, `main` 변경을 GitHub Pages에 자동 배포한다.
 
 ## 화면 흐름
 

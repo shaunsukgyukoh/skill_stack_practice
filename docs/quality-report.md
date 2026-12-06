@@ -15,7 +15,7 @@
 | 반응형 브라우저 렌더링 | 통과 범위 확인 | Edge headless 390×844 모바일 + 1440×1050 데스크톱 화면, 대시보드와 강의 화면 |
 | GitHub Actions PR·main 검사 | 통과 | PR #1 두 검사와 병합 후 `main` push 검사 모두 성공 |
 | 실제 iPhone Safari·오프라인 전환 | 미확인 | 연결된 iPhone 없음 |
-| GitHub Pages 온라인 공개 | 미확인 | 저장소는 비공개, Pages 설정 404, 계정 plan API에서 조회 불가; workflow는 수동 실행 |
+| GitHub Pages 온라인 공개 | 진행 중 | 저장소를 public으로 바꾼 뒤 Pages API는 아직 미설정(404); `main` push 자동 배포를 준비함 |
 
 `npm run check` 결과: 테스트 15개 통과, 실패 0개. 정적 사이트 빌드 완료.
 

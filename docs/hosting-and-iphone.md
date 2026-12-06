@@ -4,15 +4,17 @@
 
 앱스토어 등록은 필요하지 않습니다. 앱을 HTTPS 정적 호스트에 배포하고 Safari에서 열면 됩니다. GitHub Actions가 `dist/`를 빌드하도록 `.github/workflows/pages.yml`을 준비했습니다.
 
-현재 GitHub 저장소는 **비공개**입니다. GitHub 공식 문서상 Pages는 GitHub Free 개인 저장소에서는 공개 저장소에만 제공되고, Pro/Team/Enterprise는 비공개 저장소에서도 쓸 수 있습니다. 단, 비공개 저장소에서 만든 Pages 사이트도 인터넷에 공개될 수 있습니다. 따라서 저장소를 공개로 바꾸지 않고, Pages workflow도 자동 실행하지 않도록 설정했습니다.
+현재 GitHub 저장소는 **공개**입니다. GitHub Free는 공개 저장소에서 Pages를 제공하므로 추가 호스팅 요금제 없이 배포할 수 있습니다. 사이트도 공개 URL로 제공됩니다. `.github/workflows/pages.yml`은 `main` push 후 빌드·배포하고 수동 실행도 지원합니다.
 
 GitHub Enterprise Cloud에서는 Pages 프로젝트 사이트의 접근 범위를 private로 설정할 수 있습니다. 개인용 GitHub Pages의 일반 공개 사이트와 구분하세요.
 
 선택지는 다음과 같습니다.
 
-1. 계정이 private-repository Pages를 지원하면 저장소에서 **Settings → Pages → Build and deployment → GitHub Actions**를 선택하고 사용자가 workflow를 수동 실행합니다. 사이트 URL은 GitHub 설정의 **Visit site**에서 확인합니다.
-2. 플랜이 지원하지 않으면 Vercel에서 GitHub 계정으로 비공개 저장소를 import할 수 있습니다. 개인 계정 저장소 지원과 팀 저장소 조건은 배포 계정 플랜 및 권한에 따라 달라집니다. **Framework: Other, Build command: `npm run build`, Output directory: `dist`**로 정적 배포를 설정할 수 있습니다.
-3. 두 경우 모두 배포 URL이 누구나 열 수 있는 공개 URL인지 확인한 뒤 사용합니다. 비공개 교육 공간이 필요하다면 인증을 제공하는 호스트를 별도로 구성해야 합니다. 이 초기 버전에는 로그인·사용자별 동기화가 없습니다.
+1. 저장소에서 **Settings → Pages → Build and deployment → GitHub Actions**를 publishing source로 선택합니다.
+2. `.github/workflows/pages.yml` 실행을 확인합니다. workflow 완료 뒤 GitHub 설정의 **Visit site**에서 실제 URL을 확인합니다.
+3. 대체 정적 호스트로는 Vercel이 있습니다. **Framework: Other, Build command: `npm run build`, Output directory: `dist`**를 사용하고 GitHub 계정에서 이 공개 저장소를 import할 수 있습니다.
+
+GitHub Pages 사이트는 공개 URL입니다. 로그인이나 사용자별 서버 저장은 이 버전에 포함되지 않습니다.
 
 GitHub Pages와 Vercel은 배포 제공자이며, 앱은 외부 AI API를 호출하지 않습니다. 퀴즈 결과는 서비스로 전송하지 않습니다. 공개 URL을 사용해도 사용자별 진도는 각 iPhone 브라우저에 보관됩니다.
 

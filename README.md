@@ -1,6 +1,6 @@
 # Stack Path
 
-비전공자가 Git, 데이터 인프라, MLOps, 검색·생성 AI를 순서대로 익히도록 돕는 한국어 실전 학습 PWA입니다. 각 기술을 1~5단계로 나누고, 짧은 강의·실습·단계 점검·종합 진단을 제공합니다.
+Git, 데이터 인프라, MLOps, 검색·생성 AI까지 16개 기술을 기초 개념부터 실무 설계 수준까지 학습하고 점검하는 한국어 실전 PWA입니다. 각 기술을 1~5단계로 나누어 처음 접하는 학습자는 기본 동작을 익히고, 실무자는 운영·설계 판단을 연습할 수 있습니다.
 
 ## 시작하기
 
@@ -50,5 +50,5 @@ npm run build
 
 ## 배포
 
-배포 선택지와 iPhone 설치 방법은 [hosting-and-iphone.md](docs/hosting-and-iphone.md)를 확인하세요. 저장소는 비공개 상태입니다. GitHub Pages는 이 저장소 플랜에서 사용할 수 있는지 확인해야 하며, 비공개 소스에서 배포해도 사이트가 공개될 수 있으므로 Pages workflow는 `workflow_dispatch`로 수동 실행하도록 설정했습니다.
+저장소는 공개이며, `main`에 push하면 GitHub Actions가 GitHub Pages에 배포합니다. Pages 사이트도 공개되며, 배포 후 주소는 저장소 **Settings → Pages → Visit site**에서 확인할 수 있습니다. iPhone 설치 방법과 호스팅 정보는 [hosting-and-iphone.md](docs/hosting-and-iphone.md)를 참고하세요.
 

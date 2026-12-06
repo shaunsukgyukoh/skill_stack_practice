@@ -119,7 +119,7 @@ function dashboard() {
 }
 
 function catalogPage() {
-  return `<div class="subpage"><div class="page-intro"><span class="eyebrow">COURSE LIBRARY · 16 SKILLS</span><h1>실무 스택을<br><em>차근차근 연결해요.</em></h1><p>기술을 하나씩 익히고 마지막에는 함께 연결해 봐요. 어떤 주제부터 시작해도 됩니다.</p></div>
+  return `<div class="subpage"><div class="page-intro"><span class="eyebrow">COURSE LIBRARY · 16 SKILLS</span><h1>실무 스택을<br><em>차근차근 연결해요.</em></h1><p>기초 개념부터 운영·설계 연습까지 5단계로 이어집니다. 처음 시작하는 학습자는 기본 동작을 익히고, 실무자는 판단 근거와 trade-off를 점검할 수 있어요.</p></div>
     ${tracks.map((track) => { const skills = curriculum.filter((skill) => skill.track === track.id); return `<section class="catalog-track"><div class="catalog-track-heading"><span class="track-icon track-icon-${track.color}" aria-hidden="true">${{ foundations: "⌘", mlops: "◒", backend: "▤", "ai-systems": "✳" }[track.id]}</span><div><span class="eyebrow">${html(track.name.toUpperCase())}</span><h2>${html(track.subtitle)}</h2></div><span class="muted">${skills.length}개 기술</span></div><div class="skill-grid">${skills.map(skillCard).join("")}</div></section>`; }).join("")}
   </div>`;
 }

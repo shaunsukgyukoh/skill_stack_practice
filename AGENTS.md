@@ -1,7 +1,7 @@
 # Repository working agreement
 
 ## Goal
-Build a Korean, mobile-first learning product that helps a non-CS learner study the 16 technologies in the course map and estimate skill levels from 1 to 5.
+Build a Korean, mobile-first learning product for learners at every experience level, covering 16 technologies from first principles through professional practice and assessing skill stages from 1 to 5.
 
 ## Source of truth
 - `docs/PROJECT_CONTEXT.md` is the durable handoff and current-state record. Read it before continuing work.

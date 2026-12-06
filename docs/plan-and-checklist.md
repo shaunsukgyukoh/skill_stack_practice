@@ -23,7 +23,7 @@
 - [x] 모바일 반응형 UI와 접근성 기본선 구현
 - [x] PWA manifest·아이콘·동일 origin 캐시 구현
 - [x] GitHub Pages workflow 작성
-- [x] iPhone 사용·호스팅 선택 문서화; 공개 배포는 확인 후 수동 실행하도록 제한
+- [x] iPhone 사용·호스팅 문서화; 저장소를 공개한 뒤 `main` push 자동 배포 설정
 - [x] 자동 테스트 15개 통과 및 오류 조사 기록
 - [x] 정적 빌드 확인
 - [x] 로컬 HTTP smoke·390px/desktop headless 화면 확인
