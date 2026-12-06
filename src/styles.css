@@ -18,6 +18,65 @@
   --shadow: 0 12px 40px rgba(29, 53, 46, .06);
 }
 
+.module-preview { display: grid; gap: 4px; margin: 8px 0 0; padding-left: 15px; color: #718078; font-size: 9px; line-height: 1.55; }
+.lesson-unit { margin-top: 14px; padding: 18px; border: 1px solid #e5eae5; border-radius: 10px; background: #fff; }
+.lesson-unit-heading { display: flex; align-items: flex-start; gap: 11px; padding-bottom: 12px; border-bottom: 1px solid #edf0ed; }
+.lesson-unit-heading h2 { margin: 5px 0 0; color: #32453b; font-size: 17px; }
+.lesson-objective { margin-top: 12px; padding: 11px 13px; border-left: 3px solid #73a58a; background: #f2f7f1; }
+.lesson-objective strong, .lesson-example > strong { color: #4e725b; font-size: 10px; }
+.lesson-objective p, .lesson-copy p, .lesson-task > p { margin: 5px 0 0; color: #68786e; font-size: 11px; line-height: 1.85; }
+.lesson-copy, .lesson-task { margin-top: 13px; }
+.lesson-copy h3, .lesson-task h3, .team-practice h3 { margin: 0; color: #405349; font-size: 12px; }
+.lesson-example { margin-top: 13px; padding: 12px; border: 1px solid #e9ece8; border-radius: 8px; background: #f8faf7; }
+.lesson-example pre { overflow: auto; max-width: 100%; margin: 8px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; color: #345342; font: 11px/1.7 ui-monospace, SFMono-Regular, Consolas, monospace; }
+.lesson-task .practice-check { margin-top: 10px; }
+.team-practice { margin-top: 16px; padding: 17px; border: 1px solid #e5eade; border-radius: 10px; background: #fbfcf8; }
+.team-practice h2 { margin: 6px 0 8px; color: #395542; font-size: 16px; }
+.team-practice > p { margin: 0 0 12px; color: #6d7c71; font-size: 11px; line-height: 1.85; }
+.team-practice .practice-check { margin-top: 8px; }
+.module-preview { list-style: disc; }
+.stage-score-list { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 7px; margin: 12px 0; }
+.stage-score { display: grid; gap: 4px; padding: 10px; border: 1px solid #e8eae4; border-radius: 8px; background: #fff; color: #7d8980; font-size: 9px; }
+.stage-score strong { color: #786d5c; font-size: 16px; }
+.stage-score small { font-size: 8px; }
+.stage-score.passed { border-color: #cfe1d2; background: #f3f8f2; }
+.stage-score.passed strong, .stage-score.passed small { color: #4d805d; }
+.estimate-method { margin: 7px 0 0 !important; color: #7b887e; font-size: 10px; line-height: 1.7; }
+.team-project-section { margin: 20px 0; padding: 18px; border: 1px solid #e4e9e2; border-radius: 11px; background: #fff; }
+.team-project-section > .section-heading { display: block; }
+.team-project-section > .section-heading > p { max-width: 850px; color: #78857b; font-size: 11px; line-height: 1.8; }
+.team-lifecycle { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+.team-lifecycle-card { padding: 13px; border: 1px solid #e9ece8; border-radius: 8px; background: #fbfcfa; }
+.team-lifecycle-card h3 { margin: 0 0 6px; color: #405849; font-size: 12px; }
+.team-lifecycle-card > p, .team-lifecycle-card details p { margin: 0; color: #768279; font-size: 10px; line-height: 1.75; }
+.team-lifecycle-card summary { margin-top: 8px; color: #4a775b; cursor: pointer; font-size: 10px; font-weight: 650; }
+.team-lifecycle-card details p { margin-top: 8px; }
+.team-roles, .team-rubric { margin-top: 16px; padding-top: 14px; border-top: 1px solid #e9ece8; }
+.team-roles h3, .team-rubric h3 { margin: 0 0 9px; color: #405849; font-size: 12px; }
+.team-roles > div { display: grid; grid-template-columns: 145px minmax(0,1fr); gap: 10px; padding: 7px 0; border-bottom: 1px solid #f0f2ef; color: #748077; font-size: 10px; line-height: 1.7; }
+.team-roles strong, .team-rubric strong { color: #4d6b56; }
+.team-rubric ul { display: grid; gap: 6px; margin: 0; padding-left: 18px; color: #748077; font-size: 10px; line-height: 1.7; }
+.team-rubric li strong { margin-right: 6px; }
+.team-rubric > p { margin: 10px 0 0; color: #8b948d; font-size: 9px; }
+.capstone-page .page-intro > .button + .button { margin-left: 6px; }
+@media (max-width: 600px) {
+  .module-preview { font-size: 8px; }
+  .lesson-unit { padding: 13px 11px; }
+  .lesson-unit-heading h2 { font-size: 14px; }
+  .lesson-objective p, .lesson-copy p, .lesson-task > p, .team-practice > p { font-size: 10px; }
+  .lesson-example pre { font-size: 10px; }
+  .team-practice { padding: 13px; }
+  .team-lifecycle { grid-template-columns: 1fr; }
+  .team-project-section { padding: 13px 10px; }
+  .team-roles > div { grid-template-columns: 95px minmax(0,1fr); font-size: 9px; }
+  .team-rubric ul { font-size: 9px; }
+  .stage-score-list { gap: 4px; }
+  .stage-score { padding: 7px 4px; font-size: 7px; text-align: center; }
+  .stage-score strong { font-size: 13px; }
+  .stage-score small { font-size: 6px; }
+  .capstone-page .page-intro > .button { width: 100%; margin: 4px 0 0; }
+}
+
 * { box-sizing: border-box; }
 html { min-width: 320px; scroll-behavior: smooth; }
 body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--canvas); }

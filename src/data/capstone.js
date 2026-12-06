@@ -1,3 +1,5 @@
+import { createTeamProjectTemplate } from "./team-project-practice.js";
+
 export const capstone = {
   title: "문서 지식 탐색 서비스",
   tagline: "배운 기술을 이어 붙여 하나의 운영 가능한 AI 서비스를 만듭니다.",
@@ -14,5 +16,5 @@ export const capstone = {
 };
 
 export function createCapstoneTemplate() {
-  return `# 문서 지식 탐색 서비스 — 실습 기록\n\n${capstone.brief}\n\n## 문제와 사용자\n- 사용자 / 질문 유형:\n- 사용할 문서와 허용 범위:\n- 성공 기준과 실패 시 동작:\n\n## 비교할 검색 방식\n- 일반 RAG:\n- GraphRAG local/global:\n- golden question set 및 정답 근거:\n\n## 평가와 운영 목표\n- Retrieval / answer quality:\n- p95 latency / 비용 상한:\n- 개인정보·권한 경계:\n- 백업·삭제·rollback:\n\n## 단계별 결과물\n${capstone.stages.map((stage) => `### ${stage.number}. ${stage.title}\n- 관련 기술: ${stage.skills.join(", ")}\n- 과제: ${stage.work}\n- 제출 증거: ${stage.evidence}\n`).join("\n")}\n## 실제 수행 내역\n이 파일에는 내가 직접 수행하고 검증한 사실만 기록합니다.\n- 수행 일자 / commit:\n- 테스트 환경과 결과:\n- 내가 직접 결정·구현·운영한 부분:\n- 한계와 미완료 항목:\n\n${capstone.note}\n`;
+  return `# 문서 지식 탐색 서비스 — 실습 기록\n\n${capstone.brief}\n\n## 문제와 사용자\n- 사용자 / 질문 유형:\n- 사용할 문서와 허용 범위:\n- 성공 기준과 실패 시 동작:\n\n## 비교할 검색 방식\n- 일반 RAG:\n- GraphRAG local/global:\n- golden question set 및 정답 근거:\n\n## 평가와 운영 목표\n- Retrieval / answer quality:\n- p95 latency / 비용 상한:\n- 개인정보·권한 경계:\n- 백업·삭제·rollback:\n\n## 단계별 결과물\n${capstone.stages.map((stage) => `### ${stage.number}. ${stage.title}\n- 관련 기술: ${stage.skills.join(", ")}\n- 과제: ${stage.work}\n- 제출 증거: ${stage.evidence}\n`).join("\n")}\n## 실제 수행 내역\n이 파일에는 내가 직접 수행하고 검증한 사실만 기록합니다.\n- 수행 일자 / commit:\n- 테스트 환경과 결과:\n- 내가 직접 결정·구현·운영한 부분:\n- 한계와 미완료 항목:\n\n${createTeamProjectTemplate()}\n\n${capstone.note}\n`;
 }

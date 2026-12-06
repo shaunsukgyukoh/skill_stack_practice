@@ -32,6 +32,8 @@ SQLite는 초기에 데이터 계약을 실험하는 단일 파일 prototype에 
 5. **평가·관측:** 고정 golden 질문으로 Recall@k/MRR과 답변 근거성을 본다. MLflow에 구성·지표·산출물을 기록하고 Evidently로 입력 품질 변화를 살핀다. Prometheus/Grafana에 오류·지연·queue lag를 표시한다.
 6. **운영 훈련:** Docker Compose 환경, 백업 복원, 재처리, 멱등성, 실패 경보를 시험하고 Git PR·자동 테스트·검토·rollback을 수행한다.
 
+각 milestone에는 팀 업무 산출물을 붙인다. 문제 정의에는 사용자·범위·acceptance criteria, 구현 계획에는 작은 작업·owner·의존성·추정 범위, 설계에는 계약과 ADR, 개발에는 issue/PR/review/CI 증거, 릴리스에는 시연·rollback gate, 운영에는 사실과 가설을 분리한 incident update, 종료에는 runbook·handoff·회고 action을 기록한다. 전체 템플릿과 rubric은 [팀 프로젝트·커뮤니케이션 플레이북](team-project-practice.md)에서 확인한다.
+
 ## 완료 기준
 
 - 동일한 환경에서 문서 등록, 처리 상태 조회, 근거 포함 질문 응답을 재현할 수 있다.
@@ -48,5 +50,6 @@ SQLite는 초기에 데이터 계약을 실험하는 단일 파일 prototype에 
 - 같은 질문셋에 대한 retrieval/answer 품질, p95 latency, 비용 비교
 - MLflow 실험 이력, monitoring dashboard, 복원·삭제 훈련 결과
 - commit/PR, 검사 결과, 직접 수행한 범위와 남은 한계
+- 이슈·설계 결정·리뷰·장애/릴리스 소통·인수인계 기록과 reviewer 피드백
 
 학습용 공개·가짜 문서로만 시작한다. 자동 테스트와 퀴즈 점수는 운영 가능성이나 전문가 경력을 증명하지 않으므로 코드 리뷰와 실제 부하·보안·복구 검토로 보완해야 한다.
