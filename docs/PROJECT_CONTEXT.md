@@ -38,27 +38,30 @@
 - 저장소: https://github.com/shaunsukgyukoh/skill_stack_practice
 - 기본 브랜치: main. 원격 alias는 origin이다. 원격 visibility는 바꾸지 않는다.
 - 공개 GitHub Pages: https://shaunsukgyukoh.github.io/skill_stack_practice/ (2026-12-07에 HTTP 200 확인).
-- 직전 확인 배포 workflow run: 47674247042. 초기 배포 커밋은 b846d325a50a21c21093c80c712c44f9851fc8f3, 이후 운영 문서 변경도 Pages에 반영됐었다.
+- 초기 배포 workflow run: 47674247042. 초기 배포 커밋은 b846d325a50a21c21093c80c712c44f9851fc8f3.
 - GitHub CLI 연결 계정은 shaunsukgyukoh였다. credential/token은 출력·문서·소스에 저장하지 않는다.
-- 이전 작업에서 PR #1은 squash merge됐고 Actions quality checks가 통과했다. 이번 변경의 새 workflow 결과는 배포 전 다시 확인한다.
+- 이전 작업에서 PR #1은 squash merge됐고 Actions quality checks가 통과했다.
+- 콘텐츠 확장 PR #2는 2026-12-07에 merge commit e8981b94c61c9d44e99caf72c822b58bdd3edc5b로 squash merge됐다.
+- main quality run 47691165571과 Pages deploy run 47691165503이 모두 성공했다.
+- 공개 URL, 심화 단원, 팀 프로젝트 파일, 새 assessment 파일은 콘텐츠 문자열을 포함한 HTTP 200 응답을 반환했다.
 
-## 현재 변경 작업 (2026-12-07)
+## 현재 구현 상태 (2026-12-07)
 
-- 콘텐츠·평가·UI·문서·테스트 변경을 main 작업 트리에 적용 중이다. 현재 기준 commit은 0419028이다. 아직 새 변경을 push/배포했다고 가정하지 않는다.
+- 콘텐츠·평가·UI·문서·테스트 확장이 main에 병합·배포됐다. 현재 기준 commit은 e8981b9이다.
 - 240개 학습 단원, 레벨별 3문항 학습 점검, 기술별 15문항 진단, 40문항 모의고사 적용.
 - 결과에는 레벨별 점수와 2/3 pass rule 표시. 기존 schema v1 5문항 결과는 원래 option order 및 1/1 rule을 사용.
 - 프로젝트 course에 팀 운영 practice, lifecycle 7단계, role map, issue/PR/ADR/incident/status 템플릿, 동료 review rubric 추가.
 - mock test 중 발견된 6개 malformed question argument를 보정했고 모든 160개 심화 단원 데이터 audit에서 quiz의 question, 4개 options, text explanation을 확인함.
-- 현재 자동 테스트와 빌드: npm run check 통과, 22 tests / 22 pass / 0 fail. 로컬 HTTP 주소 7개와 화면 route render 6개 통과. 실기기/시각적 브라우저 검증은 안 했다.
+- 최종 자동 테스트와 로컬 빌드: npm run check 통과, 22 tests / 22 pass / 0 fail. 로컬 HTTP 주소 7개와 route render 6개 통과.
+- GitHub Actions 품질 검사와 Pages deploy 성공. 새 심화/팀/assessment 파일을 public URL에서 읽어 최신 콘텐츠 포함을 확인했다.
+- 세션에서는 실제 iPhone Safari 및 시각적 viewport 캡처를 하지 않았다. iPhone 설치·오프라인 확인은 미완료다.
+- 실행 로그에 기존 GitHub Actions가 Node.js 20에서 Node.js 24로 강제 실행되는 deprecation annotation이 있었다. 통과를 막진 않았으며 action 세대 갱신은 별도 유지보수 항목이다.
 
 ## 다음 작업 순서
 
-1. README·requirements·checklist·quality report·context 간 단원 수·평가 규칙·status를 맞춘다.
-2. 사용자 개인의 배경을 단정하는 표현과 이전 평가 수량 표기가 제품 화면에 남지 않았는지 재확인한다.
-3. git diff --check와 npm run check를 마지막으로 실행한다.
-4. mock test/build/route smoke 성공을 확인한 뒤 사용자의 기존 지시에 따라 commit, push, merge를 진행한다.
-5. 새 workflow와 공개 Pages URL이 신규 콘텐츠를 제공하는지 확인한 결과를 기록한다.
-6. iPhone 실기기 설치·오프라인 여부는 직접 확인 전까지 미검증으로 표시한다.
+1. 현재 PR 후속 문서 변경이 있다면 같은 요약 수치·workflow run·검증 경계를 유지한다.
+2. 이후 iPhone 실기기 설치·오프라인 확인을 하지 않았다면 계속 미검증으로 표시한다.
+3. GitHub Action Node.js warning을 업데이트할 때 공식 호환 버전을 확인하고 변경 후 workflow를 검증한다.
 
 ## 변경 경계와 주의점
 
