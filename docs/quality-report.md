@@ -10,9 +10,10 @@
 | 단계별 점검 | 통과, 3문항/레벨 | 기존 개요와 두 심화 단원이 각각 한 문제를 제공 |
 | 종합 mock test | 통과, 40/40 | 모든 기술 포함, 기술별 2~3문항, 서로 다른 레벨 표본, 정답 40개 채점 확인 |
 | 전체 문항 은행 선택 | 통과, 240/240 unique | 모든 기술·레벨·단원 문항을 중복 없이 선택하고 100% 채점 확인 |
+| 실무 수행 자기 점검 | 통과, 레벨별 4개 기준 | 개념·재현·실패 대응·협업 증거 rubric, 0~2점 경계와 peer review readiness 판정 테스트 |
 | 진도 백업/복원과 schema v1 이전 기록 | 통과 | 신규 15문항·3문항 단계 점검 round-trip, 예전 5문항 기록 결과 렌더/추정, 손상 데이터 거부 |
 | 통합 프로젝트 및 팀 협업 과정 | 통과 | 전체 기술 6개 capstone milestone, 팀 lifecycle 7단계, 역할·이슈/PR/ADR/incident/status 템플릿·rubric 검사 |
-| 자동 테스트 | 통과, 22/22 | npm run check 안의 npm test, 실패 0 |
+| 자동 테스트 | 통과, 23/23 | npm run check 안의 npm test, 실패 0 |
 | 정적 사이트 빌드 | 통과 | npm run check 안의 npm run build |
 | 로컬 HTTP smoke | 통과, 7개 주소 모두 200 | 홈, main JS, training data, team data, CSS, manifest, service worker |
 | 주요 화면 route render | 통과, 6개 route | 단계 학습, 모의고사, 기술 진단, capstone/팀 실습, 진행 리포트, 2/3 단계 통과 결과 markup 검사 |
