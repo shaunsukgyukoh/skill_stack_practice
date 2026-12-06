@@ -1,0 +1,26 @@
+# Repository working agreement
+
+## Goal
+Build a Korean, mobile-first learning product that helps a non-CS learner study the 16 technologies in the course map and estimate skill levels from 1 to 5.
+
+## Source of truth
+- `docs/PROJECT_CONTEXT.md` is the durable handoff and current-state record. Read it before continuing work.
+- `docs/requirements.md` defines product behavior.
+- `src/data/curriculum.js` is the source of truth for lessons, questions, answer keys, and official references.
+- Keep learning estimates clearly separate from job experience, credentials, and verified work evidence.
+
+## Content quality
+- Prefer official documentation for tool behavior. Link sources next to the related course.
+- Explain one concept at a time in plain Korean, then show a realistic task and evidence of completion.
+- Never state that one quiz result proves professional competence. Label diagnostics as estimates and retain the question count.
+- Do not fabricate feature support, command output, benchmark results, or external deployments.
+
+## Implementation rules
+- Keep the core app dependency-free unless an approved requirement justifies a new runtime dependency.
+- Persist only learner progress locally. Never put secrets or personal details in source control.
+- Keep the app usable at 320 CSS pixels, with keyboard navigation, visible focus, semantic controls, and reduced-motion support.
+- Use relative URLs so the static app works at a repository subpath on GitHub Pages.
+- Update the requirements, checklist, and `docs/PROJECT_CONTEXT.md` when behavior or delivery status changes.
+
+## Quality gates
+Run `npm test` and `npm run build` before claiming completion. Record the observed results in `docs/quality-report.md`. Fix failures before release.
