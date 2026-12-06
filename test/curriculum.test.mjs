@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { curriculum, tracks } from "../src/data/curriculum.js";
 import { levelCollaboration, trainingModules } from "../src/data/training-modules.js";
+import { performanceRubrics, renderPerformanceRubric, scorePerformanceRubric } from "../src/data/performance-rubrics.js";
 
 const expectedIds = ["git", "docker-compose", "hugging-face", "mlflow", "evidently", "prometheus", "grafana", "sqlite", "fastapi", "postgresql", "redis-streams", "neo4j", "qdrant", "rag", "graphrag", "harness-engineering"];
 
@@ -55,4 +56,21 @@ test("stage overview quizzes, sources and five collaboration practices are compl
   }
   assert.equal(levelCollaboration.length, 5);
   assert.ok(levelCollaboration.every((practice) => practice.title && practice.lesson.length > 100 && practice.task.length > 80 && practice.evidence.length > 30));
+});
+
+test("each level has a practical evidence rubric and conservative peer-review readiness rule", () => {
+  assert.equal(performanceRubrics.length, 5);
+  for (const rubric of performanceRubrics) {
+    assert.ok(rubric.title.length > 3);
+    assert.equal(rubric.criteria.length, 4);
+    assert.ok(rubric.criteria.every((criterion) => criterion.length > 20));
+  }
+  assert.deepEqual(scorePerformanceRubric([2, 2, 1, 1]), { total: 6, maximum: 8, readyForPeerReview: true });
+  assert.equal(scorePerformanceRubric([2, 2, 2, 0]).readyForPeerReview, false);
+  assert.equal(scorePerformanceRubric([1, 1, 1, 1]).readyForPeerReview, false);
+  assert.equal(scorePerformanceRubric([2, 2, 1]), null);
+  assert.equal(scorePerformanceRubric([2, 2, 3, 1]), null);
+  const markup = renderPerformanceRubric(5, (value) => String(value));
+  assert.match(markup, /설계·거버넌스·수명주기/);
+  assert.match(markup, /공식 인증하지 않습니다/);
 });

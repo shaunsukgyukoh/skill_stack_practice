@@ -20,6 +20,12 @@
 
 .module-preview { display: grid; gap: 4px; margin: 8px 0 0; padding-left: 15px; color: #718078; font-size: 9px; line-height: 1.55; }
 .lesson-unit { margin-top: 14px; padding: 18px; border: 1px solid #e5eae5; border-radius: 10px; background: #fff; }
+.performance-rubric { margin-top: 15px; padding: 19px; border: 1px solid #dce8dd; border-radius: 10px; background: #f6faf5; }
+.performance-rubric h2 { margin: 5px 0 8px; color: #324b3c; font-size: 17px; }
+.performance-rubric > p { margin: 0; color: #738078; font-size: 10px; line-height: 1.8; }
+.performance-rubric ol { display: grid; gap: 7px; margin: 12px 0; padding-left: 20px; color: #526359; font-size: 10px; line-height: 1.7; }
+.performance-rubric-result { display: grid; gap: 5px; padding: 11px 12px; border-radius: 7px; background: #eaf2e8; color: #53665a; font-size: 9px; line-height: 1.65; }
+.performance-rubric-result strong { color: #3e6649; }
 .lesson-unit-heading { display: flex; align-items: flex-start; gap: 11px; padding-bottom: 12px; border-bottom: 1px solid #edf0ed; }
 .lesson-unit-heading h2 { margin: 5px 0 0; color: #32453b; font-size: 17px; }
 .lesson-objective { margin-top: 12px; padding: 11px 13px; border-left: 3px solid #73a58a; background: #f2f7f1; }
@@ -62,6 +68,9 @@
 @media (max-width: 600px) {
   .module-preview { font-size: 8px; }
   .lesson-unit { padding: 13px 11px; }
+  .performance-rubric { padding: 13px 11px; }
+  .performance-rubric h2 { font-size: 14px; }
+  .performance-rubric > p, .performance-rubric ol { font-size: 9px; }
   .lesson-unit-heading h2 { font-size: 14px; }
   .lesson-objective p, .lesson-copy p, .lesson-task > p, .team-practice > p { font-size: 10px; }
   .lesson-example pre { font-size: 10px; }

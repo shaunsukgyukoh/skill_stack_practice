@@ -1,6 +1,7 @@
 import { curriculum, getSkill, tracks } from "./data/curriculum.js";
 import { capstone, createCapstoneTemplate } from "./data/capstone.js";
 import { createTeamProjectTemplate, teamProjectPractice } from "./data/team-project-practice.js";
+import { renderPerformanceRubric } from "./data/performance-rubrics.js";
 import { levelCollaboration } from "./data/training-modules.js";
 import { createLegacySkillDiagnostic, createLessonQuiz, createMockTest, createSkillDiagnostic, estimateLevel, getLevelScores, gradeQuiz, isLessonPassed } from "./lib/assessment.js";
 import { addAttempt, buildLearningReport, emptyProgress, exportBackup, formatLearningReport, markLessonComplete, parseBackup, readProgress, validateProgress, writeProgress } from "./lib/progress.js";
@@ -154,6 +155,7 @@ function lessonPage(skill, number) {
     <div class="lesson-layout"><article class="lesson-main"><div class="lesson-overline"><span class="skill-mark small ${trackInfo(skill.track).color}">${html(skill.mark)}</span><span>${html(skill.name)}</span><span class="slash">/</span><span>LEVEL ${number}</span></div>
       <div class="lesson-heading"><span class="eyebrow">${["FOUNDATION", "PRACTICE", "APPLY", "OPERATE", "DESIGN"][number - 1]} · 학습 단원 3개</span><h1>${html(level.title)}</h1><p>${html(skill.summary)}</p></div>
       ${units.map((unit, index) => `<article class="lesson-unit"><div class="lesson-unit-heading"><span class="lesson-section-number">${String(index + 1).padStart(2, "0")}</span><div><span class="eyebrow">${index === 0 ? "STAGE FOUNDATION" : `PRACTICE MODULE ${index}`}</span><h2>${html(unit.title)}</h2></div></div><div class="lesson-objective"><strong>학습 목표</strong><p>${html(unit.objective || `${unit.title}의 동작 원리와 적용 기준을 설명하고 검증 가능한 결과물을 만듭니다.`)}</p></div><div class="lesson-copy"><h3>개념 이해</h3><p>${html(unit.lesson)}</p></div>${unit.example ? `<div class="lesson-example"><strong>작업 예시</strong><pre><code>${html(unit.example)}</code></pre></div>` : ""}<div class="lesson-task"><h3>실습 과제</h3><p>${html(unit.task)}</p><div class="practice-check"><span>✓</span><span><strong>제출 증거</strong><br>${html(unit.evidence)}</span></div></div></article>`).join("")}
+      ${renderPerformanceRubric(number, html)}
       <section class="team-practice"><span class="eyebrow">TEAM PRACTICE · LEVEL ${number}</span><h2>${html(collaboration.title)}</h2><p>${html(collaboration.lesson)}</p><h3>연습</h3><p>${html(collaboration.task)}</p><div class="practice-check"><span>✓</span><span><strong>공유할 결과</strong><br>${html(collaboration.evidence)}</span></div></section>
       <section class="reflection-box"><span class="reflection-mark">✳</span><div><strong>실무 회고</strong><p>이번 단계에서 선택한 대안, 확인하지 못한 가정, 다음 단계에 넘길 위험을 팀원이 이해할 수 있게 기록하세요.</p></div></section>
       <div class="lesson-actions"><button class="button ${done ? "button-complete" : "button-dark"}" data-action="complete-lesson" data-skill="${skill.id}" data-level="${number}">${done ? "✓ 완료 기록됨" : "이 단계 학습 완료로 표시"}</button><button class="button button-outline" data-action="start-lesson-quiz" data-skill="${skill.id}" data-level="${number}">3문항 단계 점검 <span>→</span></button></div>
