@@ -1,0 +1,15 @@
+{
+  "name": "skill-stack-practice",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Korean practical learning and skills assessment PWA for an applied AI software stack",
+  "scripts": {
+    "dev": "node scripts/create-icons.mjs && node scripts/dev-server.mjs",
+    "test": "node --test",
+    "pretest": "node scripts/create-icons.mjs",
+    "build": "node scripts/build.mjs",
+    "prebuild": "node scripts/create-icons.mjs",
+    "check": "npm test && npm run build"
+  }
+}
