@@ -19,8 +19,8 @@
 | 주요 화면 route render | 통과, 6개 route | 단계 학습, 모의고사, 기술 진단, capstone/팀 실습, 진행 리포트, 2/3 단계 통과 결과 markup 검사 |
 | 반응형 스타일 구조 | 통과 | 600px breakpoint 및 예제 코드 줄바꿈 규칙 존재 확인; 실기기 화면 렌더링과 VoiceOver는 미확인 |
 | 실제 iPhone Safari·홈 화면 설치·오프라인 | 미확인 | 이 세션에서 연결된 iPhone으로 실행하지 않음 |
-| GitHub Actions 품질 검사 | 통과 | main push run [47691165571](https://github.com/shaunsukgyukoh/skill_stack_practice/actions/runs/47691165571) 성공 |
-| GitHub Pages 새 배포 | 통과 | deploy run [47691165503](https://github.com/shaunsukgyukoh/skill_stack_practice/actions/runs/47691165503) 성공; 공개 URL과 심화 단원·평가 JS 모두 HTTP 200, 현재 콘텐츠 포함 |
+| GitHub Actions 품질 검사 | 통과 | main push run [47693920551](https://github.com/shaunsukgyukoh/skill_stack_practice/actions/runs/47693920551) 성공, 23개 테스트와 빌드 |
+| GitHub Pages 새 배포 | 통과 | deploy run [47693920470](https://github.com/shaunsukgyukoh/skill_stack_practice/actions/runs/47693920470) 성공; 공개 홈 및 수행 루브릭 파일 HTTP 200, 최신 콘텐츠 포함 |
 
 ## 오류 조사 기록
 
