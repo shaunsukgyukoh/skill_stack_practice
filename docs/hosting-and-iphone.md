@@ -4,7 +4,7 @@
 
 앱스토어 등록은 필요하지 않습니다. 앱을 HTTPS 정적 호스트에 배포하고 Safari에서 열면 됩니다. GitHub Actions가 `dist/`를 빌드하도록 `.github/workflows/pages.yml`을 준비했습니다.
 
-GitHub 저장소는 **공개**이며 GitHub Free Pages로 배포했습니다. [Stack Path 열기](https://shaunsukgyukoh.github.io/skill_stack_practice/). `.github/workflows/pages.yml`은 `main` push 후 빌드·배포하고 수동 실행도 지원합니다. 배포는 2026-12-07에 확인했으며 GitHub Actions run [47674247042](https://github.com/shaunsukgyukoh/skill_stack_practice/actions/runs/47674247042)이 성공했고 공개 URL이 HTTP 200을 반환했습니다.
+GitHub 저장소는 **공개**이며 GitHub Free Pages로 배포했습니다. [Stack Path 열기](https://shaunsukgyukoh.github.io/skill_stack_practice/). `.github/workflows/pages.yml`은 `main` push 후 빌드·배포하고 수동 실행도 지원합니다. 초기 배포는 run [47674247042](https://github.com/shaunsukgyukoh/skill_stack_practice/actions/runs/47674247042)이 통과했습니다. 2026-12-07 콘텐츠 확장 배포는 PR [#2](https://github.com/shaunsukgyukoh/skill_stack_practice/pull/2)이 commit `e8981b9`로 병합된 뒤 quality run [47691165571](https://github.com/shaunsukgyukoh/skill_stack_practice/actions/runs/47691165571)과 Pages run [47691165503](https://github.com/shaunsukgyukoh/skill_stack_practice/actions/runs/47691165503)이 성공했습니다. 공개 URL, 심화 콘텐츠 파일, 팀 실습 자료, 새 평가 코드에서 새 문항/진단 기능을 HTTP 200과 현재 콘텐츠 문자열로 확인했습니다.
 
 GitHub Enterprise Cloud에서는 Pages 프로젝트 사이트의 접근 범위를 private로 설정할 수 있습니다. 개인용 GitHub Pages의 일반 공개 사이트와 구분하세요.
 

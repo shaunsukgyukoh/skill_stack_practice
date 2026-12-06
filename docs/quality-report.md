@@ -18,15 +18,16 @@
 | 주요 화면 route render | 통과, 6개 route | 단계 학습, 모의고사, 기술 진단, capstone/팀 실습, 진행 리포트, 2/3 단계 통과 결과 markup 검사 |
 | 반응형 스타일 구조 | 통과 | 600px breakpoint 및 예제 코드 줄바꿈 규칙 존재 확인; 실기기 화면 렌더링과 VoiceOver는 미확인 |
 | 실제 iPhone Safari·홈 화면 설치·오프라인 | 미확인 | 이 세션에서 연결된 iPhone으로 실행하지 않음 |
-| GitHub Actions 새 배포 결과 | 다음 push/merge 후 확인 | 이전에 배포됐던 URL이나 workflow 결과를 이번 콘텐츠 배포 성공으로 간주하지 않음 |
+| GitHub Actions 품질 검사 | 통과 | main push run [47691165571](https://github.com/shaunsukgyukoh/skill_stack_practice/actions/runs/47691165571) 성공 |
+| GitHub Pages 새 배포 | 통과 | deploy run [47691165503](https://github.com/shaunsukgyukoh/skill_stack_practice/actions/runs/47691165503) 성공; 공개 URL과 심화 단원·평가 JS 모두 HTTP 200, 현재 콘텐츠 포함 |
 
 ## 오류 조사 기록
 
 1. content audit에서 Git, Docker Compose, Hugging Face, Evidently의 일부 심화 문항 함수 인자가 밀리거나 해설이 배열로 저장된 경우 6개를 찾았다. 교육 화면에서 엉뚱한 보기나 객체 해설이 나오기 전에 문제·정답·오답·해설을 올바른 위치로 바로잡고 모든 심화 문항의 구조 검사를 실행했다.
 2. 진단 수량 증가 후에도 이전 브라우저 백업의 문항 ID를 새 형식으로 덮어쓰면 선택한 보기와 옛 결과 해설이 어긋날 수 있었다. schema v1을 유지하고 이전 ID 별도 색인과 이전 답 순서·추정 규칙을 보존하는 회귀 테스트를 추가했다.
 3. 모의고사를 첫 두 문항 순서대로 선택하면 기술 수는 균등해도 모든 문제가 첫 레벨에 몰릴 수 있었다. 기술별 2~3개를 여러 레벨에서 추출하도록 바꾸고 표본 레벨 범위를 자동 점검했다.
-4. 첫 route smoke assertion은 실제 표기와 맞지 않는 팀 실습 문구를 검사했다. 제품 화면에는 해당 섹션이 이미 렌더됐고 assertion을 실제 label인 TEAM PRACTICE로 고쳐 다섯 route를 다시 통과했다.
+4. 첫 route smoke assertion은 실제 표기와 맞지 않는 팀 실습 문구를 검사했다. 제품 화면에는 해당 섹션이 이미 렌더됐고 assertion을 실제 label인 TEAM PRACTICE로 고쳐 관련 여섯 route를 다시 통과했다.
 
 ## 남은 검증 경계
 
-자동 검사는 콘텐츠 구조·답안 데이터·점수 계산·localStorage·빌드 파일을 확인한다. 각 퀴즈의 도메인 정답을 외부 전문가가 승인한 것은 아니며, 본 과정의 레벨 추정도 제한된 문제 표본에 대한 자기 학습 안내다. 실제 프로젝트 결과, 동료의 코드 리뷰, 장애·보안·부하 실험이 전문 역량 평가에 필요하다. 이번 변경은 실제 iPhone, VoiceOver, 홈 화면 설치 및 오프라인 전환을 검증하지 않았다.
+자동 검사는 콘텐츠 구조·답안 데이터·점수 계산·localStorage·빌드 파일을 확인한다. 각 퀴즈의 도메인 정답을 외부 전문가가 승인한 것은 아니며, 본 과정의 레벨 추정도 제한된 문제 표본에 대한 자기 학습 안내다. 실제 프로젝트 결과, 동료의 코드 리뷰, 장애·보안·부하 실험이 전문 역량 평가에 필요하다. 이번 변경은 실제 iPhone, VoiceOver, 홈 화면 설치 및 오프라인 전환을 검증하지 않았다. GitHub Actions는 성공했으며 실행 로그에는 Node.js 20을 쓰던 기존 action들이 Node.js 24 runner로 강제 실행된다는 deprecation annotation도 있었다. 다음 workflow 유지보수 때 action 세대를 함께 갱신한다.
