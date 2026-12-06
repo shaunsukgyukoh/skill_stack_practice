@@ -13,6 +13,7 @@
 | mock test 독립 풀이 | 통과, 20/20 | 고정 seed 실제 출제 20문항을 풀이하고 채점 함수로 확인 |
 | 로컬 HTTP smoke | 통과, 8개 URL 200 | HTML, JS, CSS, manifest, worker, 두 데이터 파일, PNG 확인 |
 | 반응형 브라우저 렌더링 | 통과 범위 확인 | Edge headless 390×844 모바일 + 1440×1050 데스크톱 화면, 대시보드와 강의 화면 |
+| GitHub Actions PR·main 검사 | 통과 | PR #1 두 검사와 병합 후 `main` push 검사 모두 성공 |
 | 실제 iPhone Safari·오프라인 전환 | 미확인 | 연결된 iPhone 없음 |
 | GitHub Pages 온라인 공개 | 미확인 | 저장소는 비공개, Pages 설정 404, 계정 plan API에서 조회 불가; workflow는 수동 실행 |
 

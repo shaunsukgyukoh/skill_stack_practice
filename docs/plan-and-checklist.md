@@ -28,7 +28,7 @@
 - [x] 정적 빌드 확인
 - [x] 로컬 HTTP smoke·390px/desktop headless 화면 확인
 - [ ] iPhone Safari의 실기기 설치·오프라인 검증
-- [ ] push 및 merge 상태 확인
+- [x] `main`에 push, PR #1 CI 통과, squash merge 완료
 - [ ] Pages 공개 URL/권한 확인 후 별도 배포
 
 실기기 검증은 현재 이 세션에 연결된 iPhone이 없어 완료로 표시하지 않는다.
