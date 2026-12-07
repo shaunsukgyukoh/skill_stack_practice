@@ -55,6 +55,6 @@
 ## 주관식 카드 변경 인수인계
 
 - [x] 로컬 `npm test` 26/26, `npm run build`, `git diff --check` 통과
-- [ ] 주관식 카드 PR의 GitHub Actions 검증 통과 및 main 병합 확인
-- [ ] Pages 배포 workflow 성공과 공개 과정 화면의 새 카드 확인
+- [x] PR #8 검사 통과 후 squash merge (commit `0c79a9a`)
+- [x] Pages deploy run `47795521262` 성공; 공개 root·카드 모듈·앱 모듈 HTTP 200 확인
 - [ ] 실제 브라우저의 320px·키보드·iPhone viewport 시각 점검
