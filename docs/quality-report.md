@@ -43,6 +43,19 @@
 | main 품질 검사 | 통과 | merge commit `85ce4d4`, run [47721350595](https://github.com/shaunsukgyukoh/skill_stack_practice/actions/runs/47721350595) 성공 |
 | GitHub Pages 배포·공개 화면 | 통과 | deploy run [47721350645](https://github.com/shaunsukgyukoh/skill_stack_practice/actions/runs/47721350645) 성공; [공개 면접 화면](https://shaunsukgyukoh.github.io/skill_stack_practice/#/interview)에서 90개 질문과 첨부 질문을 확인 |
 
+## 주관식 학습 카드 변경 — 2026-12-07 (로컬 검증)
+
+| 확인 | 결과 | 확인 근거 |
+|---|---|---|
+| 이해 확인 카드 데이터 | 통과, 240/240 | 전체 기술·레벨의 개요와 심화 단원을 각각 한 장으로 변환. 모든 문항에 주관식 질문, 답안 예시와 설명이 있고 선택지 속성은 노출하지 않음 |
+| 답안 가림과 입력 UI | 통과 | 렌더 테스트가 닫힌 `<details>` 답안과 textarea를 확인. textarea에 값·폼 이름이 없고 응답 저장 로직을 연결하지 않음 |
+| 학습 화면 렌더 smoke | 통과 | Docker Compose Level 1 정적 route render에서 작업 예시 2개, 응답란 3개, 접힌 답안 3개를 확인. 점수형 단계 점검 버튼은 없음 |
+| 자동 테스트 | 통과, 26/26 | `npm test`, 실패 0 |
+| 정적 사이트 빌드 | 통과 | `npm run build` |
+| diff 형식 검사 | 통과 | `git diff --check` |
+| 실제 브라우저 시각·키보드·320px 검사 | 미확인 | 이번 변경에서 실제 브라우저 viewport를 확인하지 않음 |
+| 공개 Pages 배포 | 대기 | 현재 변경은 원격 검증·배포 전 |
+
 ## 남은 검증 경계
 
 자동 검사는 콘텐츠 구조·답안 데이터·점수 계산·localStorage·빌드 파일을 확인한다. 각 퀴즈의 도메인 정답을 외부 전문가가 승인한 것은 아니며, 본 과정의 레벨 추정도 제한된 문제 표본에 대한 자기 학습 안내다. 실제 프로젝트 결과, 동료의 코드 리뷰, 장애·보안·부하 실험이 전문 역량 평가에 필요하다. 이번 변경은 실제 iPhone, VoiceOver, 홈 화면 설치 및 오프라인 전환을 검증하지 않았다. GitHub Actions는 성공했으며 실행 로그에는 Node.js 20을 쓰던 기존 action들이 Node.js 24 runner로 강제 실행된다는 deprecation annotation도 있었다. 다음 workflow 유지보수 때 action 세대를 함께 갱신한다.

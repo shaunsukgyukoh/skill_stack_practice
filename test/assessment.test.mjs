@@ -12,7 +12,7 @@ test("skill diagnostic measures three distinct questions at each of five ordered
   assert.ok(new Set(questions.map((question) => question.answer)).size > 1, "answer positions should vary");
 });
 
-test("stage quiz contains the overview and both supplementary modules", () => {
+test("historical scored lesson questions retain the overview and both supplementary modules", () => {
   const questions = createLessonQuiz(curriculum[0], 4);
   assert.equal(questions.length, 3);
   assert.deepEqual(questions.map((question) => question.id), ["git:4:0", "git:4:1", "git:4:2"]);

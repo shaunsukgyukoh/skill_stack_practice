@@ -24,6 +24,7 @@ export function createSkillDiagnostic(skill) {
   ]);
 }
 
+// Kept for rendering and validating stage-check records saved before flashcards replaced the lesson quiz.
 export function createLessonQuiz(skill, level) {
   const stage = skill.levels[level - 1];
   if (!stage) return [];

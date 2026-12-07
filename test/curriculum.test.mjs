@@ -41,7 +41,7 @@ test("all 160 supplementary modules teach, demonstrate, practice, and assess the
   }
 });
 
-test("stage overview quizzes, sources and five collaboration practices are complete", () => {
+test("stage overview diagnostic questions, sources and five collaboration practices are complete", () => {
   for (const skill of curriculum) {
     for (const [index, level] of skill.levels.entries()) {
       assert.ok(level.title.length > 3, `${skill.id} level ${index + 1} title`);
