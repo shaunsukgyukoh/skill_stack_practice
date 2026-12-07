@@ -55,7 +55,7 @@
 
 ## 현재 구현 상태 (2026-12-07)
 
-- 주관식 카드 변경 PR #8은 2026-12-07에 squash merge됐다. 현재 기준 main commit은 `0c79a9a1c3314295c1def8f07a71f154b968fa83`이다.
+- 주관식 카드 변경 PR #8은 2026-12-07에 squash merge됐다. 기능 반영 commit은 `0c79a9a1c3314295c1def8f07a71f154b968fa83`이며, 검증 결과는 문서 PR #9에 기록됐다.
 - 240개 학습 단원, 단원별 주관식 이해 카드, 기술별 15문항 진단, 40문항 모의고사 적용.
 - 결과에는 레벨별 점수와 2/3 pass rule 표시. 기존 schema v1 5문항 결과는 원래 option order 및 1/1 rule을 사용.
 - 프로젝트 course에 팀 운영 practice, lifecycle 7단계, role map, issue/PR/ADR/incident/status 템플릿, 동료 review rubric 추가.
