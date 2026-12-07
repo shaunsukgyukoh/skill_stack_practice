@@ -2,11 +2,14 @@ import { curriculum, getSkill, tracks } from "./data/curriculum.js";
 import { capstone, createCapstoneTemplate } from "./data/capstone.js";
 import { createTeamProjectTemplate, teamProjectPractice } from "./data/team-project-practice.js";
 import { renderPerformanceRubric } from "./data/performance-rubrics.js";
+import { interviewQuestions } from "./data/interview-questions.js";
+import { filterInterviewQuestions } from "./lib/interview.js";
 import { levelCollaboration } from "./data/training-modules.js";
 import { createLegacySkillDiagnostic, createLessonQuiz, createMockTest, createSkillDiagnostic, estimateLevel, getLevelScores, gradeQuiz, isLessonPassed } from "./lib/assessment.js";
 import { addAttempt, buildLearningReport, emptyProgress, exportBackup, formatLearningReport, markLessonComplete, parseBackup, readProgress, validateProgress, writeProgress } from "./lib/progress.js";
 
 const skillIds = curriculum.map((skill) => skill.id);
+const skillNames = Object.fromEntries(curriculum.map((skill) => [skill.id, skill.name]));
 const app = document.querySelector("#app");
 const questionIndex = new Map(curriculum.flatMap((skill) => [
   ...createSkillDiagnostic(skill),
@@ -29,6 +32,11 @@ const latestEstimate = (skillId) => {
   return attempt ? estimateLevel(attempt.questions) : null;
 };
 const levelNames = ["시작 전", "기초", "사용", "응용", "운영", "설계"];
+const interviewReferenceLinks = {
+  "transformer-self-attention": [{ label: "Hugging Face Transformers · KV cache", url: "https://huggingface.co/docs/transformers/v5.15.1/cache_explanation" }],
+  "hybrid-vector-keyword": [{ label: "Qdrant · Hybrid and Multi-Stage Queries", url: "https://qdrant.tech/documentation/search/hybrid-queries/" }],
+  "mcp-trust-boundary": [{ label: "Model Context Protocol · Security", url: "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/SECURITY.md" }],
+};
 const trackInfo = (trackId) => tracks.find((track) => track.id === trackId);
 
 function persist(nextProgress) {
@@ -53,13 +61,14 @@ function titleForRoute(currentRoute) {
   if (currentRoute.startsWith("/lesson/")) return "단계별 학습";
   if (currentRoute.startsWith("/result/")) return "진단 결과";
   if (currentRoute === "/capstone") return "종합 프로젝트";
-  return ({ "/home": "대시보드", "/catalog": "학습 과정", "/mock": "종합 모의고사", "/progress": "나의 기록", "/settings": "설정과 백업", "/quiz": "문제 풀이" })[currentRoute] || "Stack Path";
+  return ({ "/home": "대시보드", "/catalog": "학습 과정", "/interview": "면접 준비", "/mock": "종합 모의고사", "/progress": "나의 기록", "/settings": "설정과 백업", "/quiz": "문제 풀이" })[currentRoute] || "Stack Path";
 }
 
 function shell(content, currentRoute) {
   const navItems = [
     ["/home", "⌂", "홈"],
     ["/catalog", "▦", "과정"],
+    ["/interview", "◇", "면접"],
     ["/mock", "◉", "모의고사"],
     ["/progress", "↗", "기록"],
   ];
@@ -111,6 +120,7 @@ function dashboard() {
       <div class="hero-stats"><div><strong>16</strong><span>실무 기술</span></div><div><strong>240</strong><span>학습 단원</span></div><div><strong>${completedCount()}</strong><span>완료한 단계 / 80</span></div><div class="stat-note">학습 기록은<br>이 기기에 저장돼요.</div></div>
     </section>
     ${storageError ? `<div class="notice notice-warn" role="status">${html(storageError)}</div>` : ""}
+    <a class="interview-shortcut" href="${href("/interview")}"><span class="interview-shortcut-icon" aria-hidden="true">◇</span><span class="interview-shortcut-copy"><span class="eyebrow">INTERVIEW PRACTICE · ${interviewQuestions.length} QUESTIONS</span><strong>기술 면접 질문으로 설명하는 연습</strong><small>첨부한 질문과 16개 기술의 단계별 질문·답변을 살펴보세요.</small></span><span class="interview-shortcut-arrow" aria-hidden="true">→</span></a>
     <div class="dashboard-columns"><section class="section-block"><div class="section-heading"><div><span class="eyebrow">LEARNING TRACKS</span><h2>어디부터 시작할까요?</h2></div><a class="text-link" href="${href("/catalog")}">전체 과정 <span aria-hidden="true">→</span></a></div>
       <div class="track-grid">${tracks.map((track) => { const skills = curriculum.filter((skill) => skill.track === track.id); const count = skills.reduce((sum, skill) => sum + courseProgress(skill), 0); return `<a href="${href("/catalog")}" class="track-card track-${track.color}"><span class="track-icon" aria-hidden="true">${{ foundations: "⌘", mlops: "◒", backend: "▤", "ai-systems": "✳" }[track.id]}</span><span class="track-count">${skills.length}개 주제</span><h3>${html(track.name)}</h3><p>${html(track.subtitle)}</p><div class="track-bottom"><span>${count}/${skills.length * 5} 단계</span><span aria-hidden="true">↗</span></div></a>`; }).join("")}</div>
       <div class="section-heading skills-heading"><div><span class="eyebrow">SKILL LIBRARY</span><h2>배우고 싶은 기술</h2></div><span class="muted">원하는 주제부터 열어도 괜찮아요.</span></div>
@@ -199,6 +209,28 @@ function resultPage(attemptId) {
   </div>`;
 }
 
+function interviewPage() {
+  const cards = interviewQuestions.map((question) => {
+    const relatedSkills = question.skills.map(getSkill).filter(Boolean);
+    const search = [question.topic, question.question, question.answer, question.followUp, ...relatedSkills.map((skill) => skill.name)].join(' ').toLocaleLowerCase('ko-KR');
+    const skillTags = relatedSkills.map((skill) => `<span class="interview-skill-tag">${html(skill.name)}</span>`).join('');
+    const references = [...new Map([
+      ...relatedSkills.flatMap((skill) => skill.references.map((reference) => [reference.url, reference])),
+      ...(interviewReferenceLinks[question.id] || []).map((reference) => [reference.url, reference]),
+    ]).values()];
+    return `<article class="interview-card" data-interview-card data-question-id="${html(question.id)}" data-skills="${html(question.skills.join(','))}" data-level="${question.level}" data-search="${html(search)}">
+      <div class="interview-card-meta"><span class="interview-level">LEVEL ${question.level}</span><span>${html(question.topic)}</span>${question.origin === 'provided' ? '<span class="interview-origin">첨부 질문</span>' : ''}</div>
+      <h2>${html(question.question)}</h2><div class="interview-skill-tags" aria-label="관련 학습 과정">${skillTags}</div>
+      <p class="interview-prompt">먼저 60~90초로 직접 설명해 보세요. 이후 답변과 평가 포인트를 비교합니다.</p>
+      <details class="interview-answer"><summary>답변 예시와 평가 포인트 보기</summary><div class="interview-answer-body"><h3>답변 예시</h3><p>${html(question.answer)}</p><h3>면접관의 평가 포인트</h3><ul>${question.checkpoints.map((point) => `<li>${html(point)}</li>`).join('')}</ul><h3>이어질 질문</h3><p>${html(question.followUp)}</p><div class="interview-reference-list"><strong>더 확인할 공식 문서</strong>${references.map((reference) => `<a href="${html(reference.url)}" target="_blank" rel="noreferrer">${html(reference.label)} ↗</a>`).join('')}</div></div></details>
+    </article>`;
+  }).join('');
+  return `<div class="subpage interview-page"><div class="page-intro"><span class="eyebrow">INTERVIEW PRACTICE · ${interviewQuestions.length} QUESTIONS</span><h1>기술을 이해한 만큼<br><em>내 말로 설명해 봐요.</em></h1><p>첨부해 주신 면접 질문 30개와 16개 기술의 질문·답변을 학습 레벨별로 연습합니다. 먼저 소리 내어 답하고 평가 포인트와 근거 문서를 확인하세요.</p><p class="disclaimer-line">답변 예시는 공부를 돕는 한 가지 설명입니다. 면접에서는 실제로 수행한 경험과 결정 근거를 본인의 사례로 보완하세요.</p></div>
+    <section class="interview-filter" aria-label="면접 질문 필터"><label>기술<select id="interview-skill"><option value="">전체 기술</option>${curriculum.map((skill) => `<option value="${skill.id}">${html(skill.name)}</option>`).join('')}</select></label><label>레벨<select id="interview-level"><option value="">전체 레벨</option>${[1,2,3,4,5].map((level) => `<option value="${level}">Level ${level}</option>`).join('')}</select></label><label class="interview-search-label">질문 검색<input id="interview-search" type="search" placeholder="주제나 질문 검색" autocomplete="off"></label><p id="interview-result-count" role="status" aria-live="polite">${interviewQuestions.length}개 질문</p></section>
+    <div class="interview-list">${cards}</div><p id="interview-empty" class="empty-state interview-empty" hidden>조건에 맞는 질문이 없어요. 검색어나 필터를 바꿔 보세요.</p>
+  </div>`;
+}
+
 function mockPage() {
   return `<div class="subpage mock-page"><div class="page-intro"><span class="eyebrow">MOCK TEST</span><h1>실무 스택, 내 위치를<br><em>가볍게 점검해요.</em></h1><p>답을 고르고 해설을 확인해 보세요. 점수보다 어떤 단계의 문제를 풀었는지 살펴보는 게 중요해요.</p></div><div class="mock-panel"><div class="mock-illustration" aria-hidden="true"><div class="mock-circle">◎</div><span>?</span><span>✓</span><span>✳</span></div><div class="mock-copy"><span class="eyebrow">40 QUESTIONS · SELF-PACED</span><h2>종합 모의고사</h2><p>16개 기술의 학습 문항 은행에서 중복 없이 40문항을 고르게 뽑습니다. 모든 기술이 포함되며 결과에서 기술·레벨·정답 근거를 확인할 수 있습니다.</p><div class="mock-tags"><span>16개 기술 커버</span><span>난이도 혼합</span><span>즉시 해설</span></div><button class="button button-dark" data-action="start-mock">모의고사 시작하기 <span>→</span></button></div></div>
     <div class="diagnostic-grid"><article><span class="diagnostic-icon">◉</span><h3>기술별 레벨 진단</h3><p>기술 하나당 15문항을 풀고, 각 레벨 3문항의 통과 결과로 단계를 추정합니다.</p><a href="${href("/catalog")}" class="text-link">기술을 선택하기 →</a></article><article><span class="diagnostic-icon warm">✳</span><h3>과정으로 실력 만들기</h3><p>읽고 끝내지 않고 실습·팀 산출물·리뷰 근거를 남겨 실제 역량을 확인하세요.</p><a href="${href("/catalog")}" class="text-link">과정 둘러보기 →</a></article></div>
@@ -252,6 +284,7 @@ function settingsPage() {
 function renderPage(currentRoute) {
   if (currentRoute === "/home" || currentRoute === "/") return dashboard();
   if (currentRoute === "/catalog") return catalogPage();
+  if (currentRoute === "/interview") return interviewPage();
   if (currentRoute === "/mock") return mockPage();
   if (currentRoute === "/progress") return progressPage();
   if (currentRoute === "/settings") return settingsPage();
@@ -274,12 +307,36 @@ function renderPage(currentRoute) {
   return `<div class="empty-state"><h1>페이지를 찾지 못했어요.</h1><a href="${href("/home")}">홈으로</a></div>`;
 }
 
+function filterInterviewCards() {
+  const cards = [...document.querySelectorAll("[data-interview-card]")];
+  if (cards.length === 0) return;
+  const skill = document.querySelector("#interview-skill")?.value || "";
+  const level = document.querySelector("#interview-level")?.value || "";
+  const query = document.querySelector("#interview-search")?.value || "";
+  const matches = new Set(filterInterviewQuestions(interviewQuestions, { skillId: skill, level, query, skillNames }).map((question) => question.id));
+  for (const card of cards) {
+    card.hidden = !matches.has(card.dataset.questionId);
+  }
+  const count = document.querySelector("#interview-result-count");
+  if (count) count.textContent = `${matches.size}개 질문`;
+  const empty = document.querySelector("#interview-empty");
+  if (empty) empty.hidden = matches.size !== 0;
+}
+
 function render() {
   const currentRoute = route();
   app.innerHTML = shell(renderPage(currentRoute), currentRoute);
   document.title = `${titleForRoute(currentRoute)} · Stack Path`;
   document.querySelector("#page-content")?.focus({ preventScroll: true });
 }
+
+document.addEventListener("input", (event) => {
+  if (event.target.id === "interview-search") filterInterviewCards();
+});
+
+document.addEventListener("change", (event) => {
+  if (["interview-skill", "interview-level"].includes(event.target.id)) filterInterviewCards();
+});
 
 function toast(message, type = "success") {
   document.querySelector(".toast")?.remove();

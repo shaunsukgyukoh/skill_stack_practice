@@ -26,7 +26,7 @@
 - [x] PWA manifest·아이콘·동일 origin 캐시 구현
 - [x] GitHub Pages workflow 작성
 - [x] iPhone 사용·호스팅 문서화; 저장소를 공개한 뒤 `main` push 자동 배포 설정
-- [x] 자동 테스트 22개 통과 및 이번 mock test 오류 조사 기록
+- [x] 자동 테스트 25개 통과 및 품질/콘텐츠 무결성 확인
 - [x] 정적 빌드 확인
 - [x] 로컬 HTTP smoke·6개 route render·responsive CSS 확인
 - [ ] iPhone Safari의 실기기 설치·오프라인 검증
@@ -44,3 +44,7 @@
 - [x] 통합 프로젝트에 kickoff, backlog/estimate, 설계 계약, PR 리뷰, 릴리스, incident, handoff/회고를 연결한다.
 - [x] quality report/context와 변경 번호를 검사 결과로 갱신한다.
 - [x] 저장소에 push 후 Pages 배포의 새 workflow 결과와 공개 콘텐츠를 확인한다.
+- [x] 사용자가 제공한 면접 질문 30개를 질문·후속 질문까지 보존해 기존 기술 과정에 연결한다.
+- [x] 대시보드 면접 탭에 전 기술 5레벨 질문, 답변 예시·평가 포인트·후속 질문·공식 문서를 제공한다.
+- [x] 기술·레벨·한국어 키워드 필터와 기본 접힘 답변 UI를 구현하고 브라우저 응답을 저장하지 않는다.
+- [x] 각 기술의 다섯 레벨 면접 문항과 답변 데이터 무결성을 자동 검사한다.
