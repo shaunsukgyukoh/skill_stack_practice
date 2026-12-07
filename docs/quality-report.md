@@ -43,18 +43,20 @@
 | main 품질 검사 | 통과 | merge commit `85ce4d4`, run [47721350595](https://github.com/shaunsukgyukoh/skill_stack_practice/actions/runs/47721350595) 성공 |
 | GitHub Pages 배포·공개 화면 | 통과 | deploy run [47721350645](https://github.com/shaunsukgyukoh/skill_stack_practice/actions/runs/47721350645) 성공; [공개 면접 화면](https://shaunsukgyukoh.github.io/skill_stack_practice/#/interview)에서 90개 질문과 첨부 질문을 확인 |
 
-## 주관식 학습 카드 변경 — 2026-12-07 (로컬 검증)
+## 주관식 학습 카드 변경 — 2026-12-07 (로컬·배포 검증)
 
 | 확인 | 결과 | 확인 근거 |
 |---|---|---|
 | 이해 확인 카드 데이터 | 통과, 240/240 | 전체 기술·레벨의 개요와 심화 단원을 각각 한 장으로 변환. 모든 문항에 주관식 질문, 답안 예시와 설명이 있고 선택지 속성은 노출하지 않음 |
 | 답안 가림과 입력 UI | 통과 | 렌더 테스트가 닫힌 `<details>` 답안과 textarea를 확인. textarea에 값·폼 이름이 없고 응답 저장 로직을 연결하지 않음 |
 | 학습 화면 렌더 smoke | 통과 | Docker Compose Level 1 정적 route render에서 작업 예시 2개, 응답란 3개, 접힌 답안 3개를 확인. 점수형 단계 점검 버튼은 없음 |
-| 자동 테스트 | 통과, 26/26 | `npm test`, 실패 0 |
-| 정적 사이트 빌드 | 통과 | `npm run build` |
+| 자동 테스트 | 통과, 26/26 | 로컬 `npm test`, 실패 0; PR [#8](https://github.com/shaunsukgyukoh/skill_stack_practice/pull/8) push run [47795377628](https://github.com/shaunsukgyukoh/skill_stack_practice/actions/runs/47795377628), PR run [47795418836](https://github.com/shaunsukgyukoh/skill_stack_practice/actions/runs/47795418836), main quality run [47795521276](https://github.com/shaunsukgyukoh/skill_stack_practice/actions/runs/47795521276) 모두 성공 |
+| 정적 사이트 빌드 | 통과 | 로컬 `npm run build`; PR/main workflow의 빌드 단계 통과 |
 | diff 형식 검사 | 통과 | `git diff --check` |
 | 실제 브라우저 시각·키보드·320px 검사 | 미확인 | 이번 변경에서 실제 브라우저 viewport를 확인하지 않음 |
-| 공개 Pages 배포 | 대기 | 현재 변경은 원격 검증·배포 전 |
+| PR 병합 | 통과 | [PR #8](https://github.com/shaunsukgyukoh/skill_stack_practice/pull/8) squash merge, main commit `0c79a9a1c3314295c1def8f07a71f154b968fa83` |
+| GitHub Pages 배포 | 통과 | [deploy run 47795521262](https://github.com/shaunsukgyukoh/skill_stack_practice/actions/runs/47795521262) 성공 |
+| 공개 산출물 확인 | 통과 | [공개 사이트](https://shaunsukgyukoh.github.io/skill_stack_practice/), `src/main.js`, `src/lib/flashcards.js` HTTP 200; 주관식 입력란과 답안 공개 텍스트 존재 |
 
 ## 남은 검증 경계
 
