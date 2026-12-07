@@ -10,13 +10,13 @@
 - 학습 데이터는 브라우저 localStorage에만 남는다. 암호화 저장소가 아니므로 민감 정보는 입력하지 않는다.
 - 대상 기술은 Git, Docker Compose, Hugging Face, MLflow, Evidently, Prometheus, Grafana, SQLite, FastAPI, PostgreSQL, Redis Streams, Neo4j, Qdrant, RAG, GraphRAG, Harness Engineering이다.
 - 기술마다 5레벨이며 각 레벨은 기본 개요와 심화 단원 2개를 제공한다: 16 × 5 × 3 = 240단원.
-- 심화 160단원은 제목, 학습 목표, 설명, 작업 예시, 수행 과제, 제출 증거, 4지선다 문항과 해설을 갖춘다. 기술별 링크는 공식 문서를 가리킨다.
+- 심화 160단원은 제목, 학습 목표, 설명, 작업 예시, 수행 과제, 제출 증거, 질문·정답·설명을 갖춘다. 객관식 답안은 기술 진단/모의고사 데이터로 유지하고, 학습 화면은 240단원 모두 주관식 이해 카드로 보여준다. 기술별 링크는 공식 문서를 가리킨다.
 - 기술 진단은 레벨당 3문항, 총 15문항이다. 각 레벨 2/3 이상 정답을 통과로 보고, 앞에서부터 연속 통과한 마지막 레벨을 학습용 추정치로 표시한다.
-- 단계 점검은 해당 레벨의 개요+심화 단원 각각 1문항, 총 3문항이다.
+- 새 학습 이해 확인은 해당 레벨의 개요+심화 단원 각각 한 장, 총 3장의 주관식 카드다. 답을 먼저 작성한 다음 접힌 예시 답안을 펼쳐 비교하며 점수나 기록은 만들지 않는다. 기존 객관식 단계 점검 기록은 읽기 호환을 유지한다.
 - 종합 모의고사는 40문항, 16개 기술 각각 2~3문항이며 중복 문항이 없다.
 - 면접 준비 은행은 첨부에서 옮긴 질문 30개와 자체 보완한 기술별 질문으로 총 90개다. 각 기술은 Level 1~5를 포함하며 질문마다 답변 예시·평가 포인트 3개·후속 질문·공식 참조를 제공한다.
 - 면접 질문은 화면에서 기술·레벨·한국어 키워드로 필터링한다. 예시 답변은 교육 자료이며 개인의 업무 경험이나 전문성을 증명하지 않는다. 입력한 연습 답변은 앱에 저장하지 않는다.
-- 로컬 progress schema는 v1을 유지한다. 이전 5문항 진단과 한 문제 단계 퀴즈 백업의 원래 문항 ID·점수 해석을 보존한다.
+- 로컬 progress schema는 v1을 유지한다. 이전 5문항 진단과 과거 객관식 단계 점검 백업의 원래 문항 ID·점수 해석을 보존한다. 새 주관식 카드 응답은 저장하지 않는다.
 - 완료 여부·퀴즈 결과는 실제 업무 능력이나 자격의 증거가 아니다. 이력서에는 직접 수행한 결과물, 역할, 검증 범위를 함께 기술하도록 안내한다.
 - 팀 과정은 kickoff, 범위/backlog/추정, 설계 계약/ADR, issue·branch·PR/review, 통합·release, incident 소통, handoff/회고를 다룬다.
 - 공개 사이트의 설명은 특정 사용자의 이력이나 학습 수준을 가정하지 않는다. 기초 학습부터 실무 운영·설계까지의 제품 범위로만 표현한다.
@@ -30,7 +30,8 @@
 - src/data/curriculum.js: 기술 메타데이터·기존 레벨 개요·공식 참조·진도 ID.
 - src/data/training-modules.js: 160개 기술 심화 단원과 단계별 팀 연습.
 - src/data/team-project-practice.js: 프로젝트 lifecycle, 역할, 템플릿, rubric.
-- src/lib/assessment.js: 15문항 진단·3문항 stage quiz·40문항 mock·레거시 ID·통과 기준.
+- src/lib/assessment.js: 15문항 진단·40문항 mock·과거 객관식 단계 점검 기록 호환.
+- src/lib/flashcards.js: 레벨별 주관식 이해 카드 생성; 답은 화면에서 가리고 입력은 저장하지 않는다.
 - src/data/interview-questions.js 및 src/lib/interview.js: 면접 문항·답변·공식 참조·필터링.
 - docs/interview-preparation.md: 면접 연습 방법과 점수·답안 해석 원칙.
 - src/lib/progress.js: schema v1 검증, 신규/레거시 기록, report.
@@ -54,14 +55,15 @@
 
 ## 현재 구현 상태 (2026-12-07)
 
-- 콘텐츠·평가·UI·문서·테스트 확장이 main에 병합·배포됐다. 현재 기준 commit은 85ce4d4이다.
-- 240개 학습 단원, 레벨별 3문항 학습 점검, 기술별 15문항 진단, 40문항 모의고사 적용.
+- 기존 면접 준비 기능은 main에 병합·배포됐다. 이번 주관식 카드 변경의 기준 main commit은 913dd94이며, 구현은 `codex/open-response-flashcards` 브랜치에서 진행 중이다.
+- 240개 학습 단원, 단원별 주관식 이해 카드, 기술별 15문항 진단, 40문항 모의고사 적용.
 - 결과에는 레벨별 점수와 2/3 pass rule 표시. 기존 schema v1 5문항 결과는 원래 option order 및 1/1 rule을 사용.
 - 프로젝트 course에 팀 운영 practice, lifecycle 7단계, role map, issue/PR/ADR/incident/status 템플릿, 동료 review rubric 추가.
 - mock test 중 발견된 6개 malformed question argument를 보정했고 모든 160개 심화 단원 데이터 audit에서 quiz의 question, 4개 options, text explanation을 확인함.
 - 면접 준비 은행은 90개 질문(첨부 질문 30개 포함)이며 기술별 5~16개, 모든 기술에 Level 1~5가 있다. 각 질문에는 답변 예시, 평가 포인트 3개, 후속 질문과 참조 문서가 있다.
-- 최종 자동 테스트와 로컬 빌드: `npm run check` 통과, 25 tests / 25 pass / 0 fail. `git diff --check` 통과. 브라우저에서 면접 route·검색·기술/레벨 필터·답변 펼치기를 확인했다.
-- GitHub Actions 품질 검사 run 47721350595와 Pages deploy run 47721350645 성공. 공개 면접 화면에서 90개 질문과 사용자 제공 질문 표시를 확인했다.
+- 면접 준비 기능 검증은 25 tests / 25 pass였다. 이번 flashcard 변경은 2026-12-07 로컬에서 `npm test` 26/26, `npm run build`, `git diff --check`가 통과했다. Docker Compose Level 1 route render smoke에서 코드 예시 2개, 주관식 답안 입력란 3개, 기본 접힘 카드 3개를 확인하고 이전 점수형 단계 버튼이 없는 것을 확인했다. 이번 변경의 PR 검사와 Pages 배포는 아직 대기 중이다.
+- 실제 브라우저의 시각적 viewport/키보드 점검은 이번 변경에서 수행하지 않았다. 플래시카드의 320px 반응형 화면을 기기에서 확인하기 전까지 시각적 점검 상태를 미확인으로 둔다.
+- 기존 main의 GitHub Actions 품질 검사 run 47721350595와 Pages deploy run 47721350645 성공. 공개 면접 화면에서 90개 질문과 사용자 제공 질문 표시를 확인했다. 이번 변경의 PR 검사와 Pages 배포 결과를 확인한 뒤 아래 기록을 갱신한다.
 - 세션에서는 실제 iPhone Safari 및 시각적 viewport 캡처를 하지 않았다. iPhone 설치·오프라인 확인은 미완료다.
 - 실행 로그에 기존 GitHub Actions가 Node.js 20에서 Node.js 24로 강제 실행되는 deprecation annotation이 있었다. 통과를 막진 않았으며 action 세대 갱신은 별도 유지보수 항목이다.
 

@@ -53,6 +53,22 @@
 .interview-reference-list a { color: #347b65; text-decoration: underline; text-underline-offset: 2px; }
 .interview-empty { margin-top: 14px; }
 .lesson-unit { margin-top: 14px; padding: 18px; border: 1px solid #e5eae5; border-radius: 10px; background: #fff; }
+.understanding-flashcard { display: grid; gap: 9px; margin-top: 14px; padding: 14px; border: 1px solid #dce9dd; border-radius: 9px; background: linear-gradient(135deg,#f4f9f2,#fff 75%); }
+.flashcard-meta { display: flex; justify-content: space-between; gap: 8px; color: #78877c; font-size: 9px; }
+.flashcard-meta .eyebrow { color: #4d7759; }
+.understanding-flashcard > h3 { margin: 0; color: #30463a; font-size: 13px; line-height: 1.75; }
+.flashcard-response { display: grid; gap: 6px; color: #5f7165; font-size: 10px; font-weight: 650; }
+.flashcard-response textarea { width: 100%; min-height: 74px; padding: 9px 10px; resize: vertical; border: 1px solid #dfe7de; border-radius: 7px; background: #fff; color: #34463b; font: inherit; font-size: 10px; line-height: 1.7; }
+.flashcard-response textarea::placeholder { color: #a3ada5; }
+.flashcard-response textarea:focus-visible { outline: 2px solid #6d9a79; outline-offset: 2px; }
+.flashcard-answer { padding-top: 7px; border-top: 1px solid #e6ede5; }
+.flashcard-answer summary { width: fit-content; color: #347b65; cursor: pointer; font-size: 10px; font-weight: 700; }
+.flashcard-answer summary:focus-visible { outline: 2px solid #6d9a79; outline-offset: 3px; border-radius: 2px; }
+.flashcard-answer-copy { display: grid; gap: 7px; padding-top: 10px; }
+.flashcard-answer-copy p { margin: 0; color: #68786e; font-size: 10px; line-height: 1.8; }
+.flashcard-answer-copy strong { color: #4e725b; }
+.flashcard-note { margin: 0; color: #8b978d; font-size: 8px; line-height: 1.6; }
+.lesson-check-note { align-self: center; color: #7b887e; font-size: 9px; line-height: 1.6; }
 .performance-rubric { margin-top: 15px; padding: 19px; border: 1px solid #dce8dd; border-radius: 10px; background: #f6faf5; }
 .performance-rubric h2 { margin: 5px 0 8px; color: #324b3c; font-size: 17px; }
 .performance-rubric > p { margin: 0; color: #738078; font-size: 10px; line-height: 1.8; }
@@ -101,6 +117,12 @@
 @media (max-width: 600px) {
   .module-preview { font-size: 8px; }
   .lesson-unit { padding: 13px 11px; }
+  .understanding-flashcard { gap: 8px; margin-top: 11px; padding: 11px 9px; }
+  .understanding-flashcard > h3 { font-size: 11px; }
+  .flashcard-response { font-size: 9px; }
+  .flashcard-response textarea { min-height: 70px; padding: 8px; font-size: 9px; }
+  .flashcard-answer-copy p { font-size: 9px; }
+  .lesson-check-note { flex-basis: 100%; font-size: 8px; }
   .performance-rubric { padding: 13px 11px; }
   .performance-rubric h2 { font-size: 14px; }
   .performance-rubric > p, .performance-rubric ol { font-size: 9px; }

@@ -17,7 +17,7 @@ const attemptFor = (kind, skillId, questions, id = "a1") => ({
   questions: gradeQuiz(questions, Object.fromEntries(questions.map((question) => [question.id, question.answer]))).details,
 });
 
-test("15-question diagnostic and three-question stage results survive a storage round trip", () => {
+test("15-question diagnostics and historical scored stage results survive a storage round trip", () => {
   const storage = memoryStorage();
   const diagnostic = attemptFor("diagnostic", "git", createSkillDiagnostic(curriculum[0]));
   const lesson = attemptFor("lesson", "git", createLessonQuiz(curriculum[0], 2), "a2");
