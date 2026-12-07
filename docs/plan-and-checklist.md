@@ -33,6 +33,8 @@
 - [x] `main`에 push, PR #1 CI 통과, squash merge 완료
 - [x] PR #2 mock/quality checks 통과 후 squash merge (commit `e8981b9`)
 - [x] Pages public/HTTPS 권한, 배포 workflow run `47691165503` 성공; 최신 심화 콘텐츠 public URL HTTP 200 확인 (2026-12-07)
+- [x] PR #6 면접 준비 기능 quality checks 통과 후 squash merge (commit `85ce4d4`)
+- [x] main quality run `47721350595`, Pages deploy run `47721350645` 성공; 공개 면접 route에서 90개 질문 로딩 확인 (2026-12-07)
 
 실기기 검증은 현재 이 세션에 연결된 iPhone이 없어 완료로 표시하지 않는다.
 

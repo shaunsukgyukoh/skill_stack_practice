@@ -39,7 +39,9 @@
 | 로컬 면접 화면 smoke | 통과 | 브라우저에서 면접 route, 90개 표시, 키워드·기술·레벨 필터, 답변 펼치기 및 평가 포인트·후속 질문 확인 |
 | 자동 테스트 | 통과, 25/25 | `npm run check`의 `npm test`, 실패 0 |
 | 정적 사이트 빌드 | 통과 | `npm run check`의 `npm run build` |
-| 공개 배포 | PR 검증 후 확인 | 아직 이번 변경은 원격 공개 배포 전 |
+| PR 검증 | 통과 | PR [#6](https://github.com/shaunsukgyukoh/skill_stack_practice/pull/6), push run [47721257578](https://github.com/shaunsukgyukoh/skill_stack_practice/actions/runs/47721257578) 및 PR run [47721289179](https://github.com/shaunsukgyukoh/skill_stack_practice/actions/runs/47721289179) 모두 성공 |
+| main 품질 검사 | 통과 | merge commit `85ce4d4`, run [47721350595](https://github.com/shaunsukgyukoh/skill_stack_practice/actions/runs/47721350595) 성공 |
+| GitHub Pages 배포·공개 화면 | 통과 | deploy run [47721350645](https://github.com/shaunsukgyukoh/skill_stack_practice/actions/runs/47721350645) 성공; [공개 면접 화면](https://shaunsukgyukoh.github.io/skill_stack_practice/#/interview)에서 90개 질문과 첨부 질문을 확인 |
 
 ## 남은 검증 경계
 
