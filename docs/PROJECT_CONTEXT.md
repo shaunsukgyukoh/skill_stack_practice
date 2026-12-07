@@ -14,6 +14,8 @@
 - 기술 진단은 레벨당 3문항, 총 15문항이다. 각 레벨 2/3 이상 정답을 통과로 보고, 앞에서부터 연속 통과한 마지막 레벨을 학습용 추정치로 표시한다.
 - 단계 점검은 해당 레벨의 개요+심화 단원 각각 1문항, 총 3문항이다.
 - 종합 모의고사는 40문항, 16개 기술 각각 2~3문항이며 중복 문항이 없다.
+- 면접 준비 은행은 첨부에서 옮긴 질문 30개와 자체 보완한 기술별 질문으로 총 90개다. 각 기술은 Level 1~5를 포함하며 질문마다 답변 예시·평가 포인트 3개·후속 질문·공식 참조를 제공한다.
+- 면접 질문은 화면에서 기술·레벨·한국어 키워드로 필터링한다. 예시 답변은 교육 자료이며 개인의 업무 경험이나 전문성을 증명하지 않는다. 입력한 연습 답변은 앱에 저장하지 않는다.
 - 로컬 progress schema는 v1을 유지한다. 이전 5문항 진단과 한 문제 단계 퀴즈 백업의 원래 문항 ID·점수 해석을 보존한다.
 - 완료 여부·퀴즈 결과는 실제 업무 능력이나 자격의 증거가 아니다. 이력서에는 직접 수행한 결과물, 역할, 검증 범위를 함께 기술하도록 안내한다.
 - 팀 과정은 kickoff, 범위/backlog/추정, 설계 계약/ADR, issue·branch·PR/review, 통합·release, incident 소통, handoff/회고를 다룬다.
@@ -29,6 +31,8 @@
 - src/data/training-modules.js: 160개 기술 심화 단원과 단계별 팀 연습.
 - src/data/team-project-practice.js: 프로젝트 lifecycle, 역할, 템플릿, rubric.
 - src/lib/assessment.js: 15문항 진단·3문항 stage quiz·40문항 mock·레거시 ID·통과 기준.
+- src/data/interview-questions.js 및 src/lib/interview.js: 면접 문항·답변·공식 참조·필터링.
+- docs/interview-preparation.md: 면접 연습 방법과 점수·답안 해석 원칙.
 - src/lib/progress.js: schema v1 검증, 신규/레거시 기록, report.
 - src/data/capstone.js와 docs/capstone.md: 통합 서비스와 기술 milestone.
 - docs/team-project-practice.md: 동료가 검토 가능한 팀 업무 연습용 플레이북.
@@ -44,24 +48,27 @@
 - 콘텐츠 확장 PR #2는 2026-12-07에 merge commit e8981b94c61c9d44e99caf72c822b58bdd3edc5b로 squash merge됐다.
 - main quality run 47691165571과 Pages deploy run 47691165503이 모두 성공했다.
 - 공개 URL, 심화 단원, 팀 프로젝트 파일, 새 assessment 파일은 콘텐츠 문자열을 포함한 HTTP 200 응답을 반환했다.
+- 면접 준비 PR #6은 2026-12-07에 merge commit 85ce4d49597b2d33b89b8445b8032976acc94b9b로 squash merge됐다.
+- PR quality runs 47721257578과 47721289179, main quality run 47721350595, Pages deploy run 47721350645가 모두 성공했다.
+- 공개 면접 화면 https://shaunsukgyukoh.github.io/skill_stack_practice/#/interview 에서 90 QUESTIONS 표시와 첨부 Self-Attention 질문을 확인했다. 로컬 브라우저에서는 검색·기술·레벨 필터와 답변 공개 동작을 확인했다.
 
 ## 현재 구현 상태 (2026-12-07)
 
-- 콘텐츠·평가·UI·문서·테스트 확장이 main에 병합·배포됐다. 현재 기준 commit은 e8981b9이다.
+- 콘텐츠·평가·UI·문서·테스트 확장이 main에 병합·배포됐다. 현재 기준 commit은 85ce4d4이다.
 - 240개 학습 단원, 레벨별 3문항 학습 점검, 기술별 15문항 진단, 40문항 모의고사 적용.
 - 결과에는 레벨별 점수와 2/3 pass rule 표시. 기존 schema v1 5문항 결과는 원래 option order 및 1/1 rule을 사용.
 - 프로젝트 course에 팀 운영 practice, lifecycle 7단계, role map, issue/PR/ADR/incident/status 템플릿, 동료 review rubric 추가.
 - mock test 중 발견된 6개 malformed question argument를 보정했고 모든 160개 심화 단원 데이터 audit에서 quiz의 question, 4개 options, text explanation을 확인함.
-- 최종 자동 테스트와 로컬 빌드: npm run check 통과, 22 tests / 22 pass / 0 fail. 로컬 HTTP 주소 7개와 route render 6개 통과.
-- GitHub Actions 품질 검사와 Pages deploy 성공. 새 심화/팀/assessment 파일을 public URL에서 읽어 최신 콘텐츠 포함을 확인했다.
+- 면접 준비 은행은 90개 질문(첨부 질문 30개 포함)이며 기술별 5~16개, 모든 기술에 Level 1~5가 있다. 각 질문에는 답변 예시, 평가 포인트 3개, 후속 질문과 참조 문서가 있다.
+- 최종 자동 테스트와 로컬 빌드: `npm run check` 통과, 25 tests / 25 pass / 0 fail. `git diff --check` 통과. 브라우저에서 면접 route·검색·기술/레벨 필터·답변 펼치기를 확인했다.
+- GitHub Actions 품질 검사 run 47721350595와 Pages deploy run 47721350645 성공. 공개 면접 화면에서 90개 질문과 사용자 제공 질문 표시를 확인했다.
 - 세션에서는 실제 iPhone Safari 및 시각적 viewport 캡처를 하지 않았다. iPhone 설치·오프라인 확인은 미완료다.
 - 실행 로그에 기존 GitHub Actions가 Node.js 20에서 Node.js 24로 강제 실행되는 deprecation annotation이 있었다. 통과를 막진 않았으며 action 세대 갱신은 별도 유지보수 항목이다.
 
 ## 다음 작업 순서
 
-1. 현재 PR 후속 문서 변경이 있다면 같은 요약 수치·workflow run·검증 경계를 유지한다.
-2. 이후 iPhone 실기기 설치·오프라인 확인을 하지 않았다면 계속 미검증으로 표시한다.
-3. GitHub Action Node.js warning을 업데이트할 때 공식 호환 버전을 확인하고 변경 후 workflow를 검증한다.
+1. iPhone 실기기 설치·오프라인 검증을 사용자가 요청하거나 기기를 연결하면 수행하고, 그 전까지 미검증으로 표시한다.
+2. GitHub Action Node.js deprecation warning을 다룰 때 공식 호환 버전을 확인하고 변경 후 workflow를 검증한다.
 
 ## 변경 경계와 주의점
 
